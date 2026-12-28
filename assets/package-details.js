@@ -37,11 +37,11 @@ const packageDetails = new Map([
   ['openfa.automation-showcase', {
     image: 'store/automation.png',
     pl: {
-      caption: 'Kopalnia Keplera zachowuje cztery jednostki selenu i wysyła nadwyżkę do Odlewni.',
+      caption: 'Kopalnia zostawia w rezerwie cztery jednostki selenu i wysyła nadwyżkę do kolonii ze stocznią.',
       description: 'W wydaniu 0.5.0 znajdziesz ten pokaz wśród prezentacji demo pod nazwą „Szlak zaopatrzenia”. Zobacz, jak księgowa finansuje budowę dwóch myśliwców, a stocznia wysyła je na patrol. Po walce kamera śledzi uszkodzony statek aż do hangaru i z powrotem na orbitę.'
     },
     en: {
-      caption: 'Kepler Mine keeps four units of selenium and sends the surplus to Kepler Foundry.',
+      caption: 'The mine keeps four units of selenium in reserve and ships the surplus to the colony with the shipyard.',
       description: 'Included in 0.5.0 as The Supply Line under Demo showcases. Watch an accountant fund two fighters and the shipyard send them on patrol. After combat, the camera follows a damaged fighter into the hangar for repairs and back into orbit.'
     }
   }],
