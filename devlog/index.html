@@ -1,10 +1,9 @@
-
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090b0d">
+  <meta name="theme-color" content="#0d1013">
   <meta name="description" content="The OpenFA development journal: recovering the formats, systems and presentation of Fragile Allegiance.">
   <link rel="canonical" href="https://ender-dev-pl.github.io/openfa-docs/devlog/">
   <link rel="alternate" hreflang="en" href="https://ender-dev-pl.github.io/openfa-docs/devlog/">
@@ -15,7 +14,7 @@
   <meta property="og:locale" content="en_GB">
   <meta property="og:locale:alternate" content="pl_PL">
   <meta property="og:title" content="Devlog | OpenFA">
-  <meta property="og:description" content="Verified OpenFA milestones: reconstructed original-game systems, public preview builds and new extensions.">
+  <meta property="og:description" content="OpenFA development journal: restored mechanics, preview releases and add-ons.">
   <meta property="og:image" content="https://ender-dev-pl.github.io/openfa-docs/assets/images/devlog-asteroid-engines.png">
   <meta property="og:image:width" content="640">
   <meta property="og:image:height" content="480">
@@ -23,7 +22,7 @@
   <meta property="og:url" content="https://ender-dev-pl.github.io/openfa-docs/devlog/">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Devlog | OpenFA">
-  <meta name="twitter:description" content="Verified milestones from the OpenFA reconstruction and extension of Fragile Allegiance.">
+  <meta name="twitter:description" content="Notes on reconstructing Fragile Allegiance and developing OpenFA.">
   <meta name="twitter:image" content="https://ender-dev-pl.github.io/openfa-docs/assets/images/devlog-asteroid-engines.png">
   <meta name="twitter:image:alt" content="The reconstructed Asteroid Engines control screen running in OpenFA">
   <title>Devlog | OpenFA</title>
@@ -40,10 +39,8 @@
       <span>OpenFA</span>
     </a>
     <nav class="site-nav" aria-label="Primary navigation">
-      <a href="../index.html#original-game">The game</a>
-      <a href="../index.html#reconstruction">OpenFA</a>
-      <a href="../index.html#progress">Progress</a>
       <a href="index.html" aria-current="page">Devlog</a>
+      <a href="../extensions/index.html">Extensions</a>
       <a href="../index.html#models">3D models</a>
       <a href="../index.html#faq">FAQ</a>
       <a class="language-switch" href="../pl/devlog/index.html" hreflang="pl" lang="pl" aria-label="Przejdź do polskiej wersji">PL</a>
@@ -51,72 +48,209 @@
   </header>
 
   <main id="main">
-    <section class="page-hero">
-      <p class="eyebrow">Development journal</p>
-      <h1>Verified project<br> milestones</h1>
-      <p>
-        Short updates on recovered behaviour and working game systems.
-      </p>
-      <p class="page-hero-note">
-        OpenFA is a spare-time project with no fixed release schedule.
-      </p>
-      <div class="journal-key" aria-label="Evidence terminology">
-        <span><strong>Confirmed</strong> Supported directly by the original program, game data, saved games or repeatable observation.</span>
-        <span><strong>Inferred</strong> Matches observations but lacks direct proof.</span>
-        <span><strong>Unknown</strong> Not established.</span>
-      </div>
-    </section>
-
+    <h1 class="journal-title">Devlog</h1>
     <div class="journal-layout">
-      <aside class="journal-nav" aria-label="Devlog entries">
-        <p class="label">Entries</p>
-        <a href="#play-store-assets"><span>28 Oct &rsquo;26</span>OpenFA's application got rejected by Play Store</a>
-        <a href="#trade-teaser"><span>Teaser</span>Trading may change</a>
-        <a href="#interceptor-tutorial"><span>8 Oct &rsquo;26</span>Interceptor tutorial</a>
-        <a href="#preview-0658"><span>7 Oct &rsquo;26</span>Navigation, panels and Android</a>
-        <a href="#preview-0597"><span>23 Sep &rsquo;26</span>A wider game view</a>
-        <a href="#preview-0525"><span>15 Sep &rsquo;26</span>Community fixes and macOS</a>
-        <a href="#asteroid-engines"><span>13 Sep &rsquo;26</span>Asteroid Engines recovered</a>
-        <a href="#first-community-feedback"><span>11&ndash;13 Sep &rsquo;26</span>First community feedback loop</a>
-        <a href="#huge-maps"><span>10 Sep &rsquo;26</span>Huge maps</a>
-        <a href="#ofapkg-missiles"><span>10 Sep &rsquo;26</span>Packages extend gameplay</a>
-        <a href="#surface-information-layers"><span>8 Sep &rsquo;26</span>Surface information layers</a>
-        <a href="#legacy-networking"><span>3 Sep &rsquo;26</span>How the original multiplayer worked</a>
-        <a href="#first-public-preview"><span>1 Sep &rsquo;26</span>First public release 0.370</a>
-        <a href="#ofapkg-extension-system"><span>31 Aug &rsquo;26</span>.ofapkg becomes an extension system</a>
-        <a href="#tutorial-2-complete"><span>23 Aug &rsquo;26</span>Tutorial 2 complete</a>
-        <a href="#tutorial-1-complete"><span>18 Aug &rsquo;26</span>Tutorial 1 complete</a>
-        <a href="#tutorial-1-construction"><span>13 Aug &rsquo;26</span>Tutorial 1: colony building</a>
-        <a href="#tutorial-1-funds"><span>6 Aug &rsquo;26</span>Tutorial 1: map and funds</a>
-        <a href="#first-world"><span>31 Jul &rsquo;26</span>The first reconstructed world</a>
-        <a href="#foundations"><span>16 Jul &rsquo;26</span>Foundations of the reconstruction</a>
-        <a href="#origin"><span>23 Sep &rsquo;23</span>The first decoded image</a>
-      </aside>
+      <nav class="journal-nav" aria-label="Devlog entries">
+        <details class="archive" open>
+          <summary>Archive</summary>
+          <details open>
+            <summary>December 2026</summary>
+            <a href="#preview-050">OpenFA Store and the first patrol over Kepler Foundry</a>
+            <a href="#fragile-allegiance-30">30 years of Fragile Allegiance</a>
+            <a href="#preview-046">Fleet control and colony automation</a>
+            <a href="#packages-in-practice">Optional packages in practice</a>
+          </details>
+          <details>
+            <summary>November 2026</summary>
+            <a href="#preview-042">New Rigellian ships in OpenFA3D</a>
+            <a href="#shipyard">Super zoom</a>
+            <a href="#openfa3d">OpenFA3D</a>
+          </details>
+          <details>
+            <summary>October 2026</summary>
+            <a href="#play-store-assets">OpenFA's application got rejected by Play Store</a>
+            <a href="#trade-teaser">Trading may change</a>
+            <a href="#interceptor-tutorial">Interceptor tutorial</a>
+            <a href="#preview-0658">Navigation, panels and Android</a>
+          </details>
+          <details>
+            <summary>September 2026</summary>
+            <a href="#preview-0597">A wider game view</a>
+            <a href="#preview-0525">Community fixes and macOS</a>
+            <a href="#asteroid-engines">Asteroid Engines recovered</a>
+            <a href="#first-community-feedback">First community feedback loop</a>
+            <a href="#huge-maps">Huge maps</a>
+            <a href="#ofapkg-missiles">Packages extend gameplay</a>
+            <a href="#surface-information-layers">Surface information layers</a>
+            <a href="#legacy-networking">How the original multiplayer worked</a>
+            <a href="#first-public-preview">First public release 0.370</a>
+          </details>
+          <details>
+            <summary>August 2026</summary>
+            <a href="#ofapkg-extension-system">.ofapkg becomes an extension system</a>
+            <a href="#tutorial-2-complete">Tutorial 2 complete</a>
+            <a href="#tutorial-1-complete">Tutorial 1 complete</a>
+            <a href="#tutorial-1-construction">Tutorial 1: colony building</a>
+            <a href="#tutorial-1-funds">Tutorial 1: map and funds</a>
+          </details>
+          <details>
+            <summary>July 2026</summary>
+            <a href="#first-world">The first reconstructed world</a>
+            <a href="#foundations">Foundations of the reconstruction</a>
+          </details>
+          <details>
+            <summary>September 2023</summary>
+            <a href="#origin">The first decoded image</a>
+          </details>
+        </details>
+      </nav>
 
       <div class="journal-entries">
+
+        <article class="journal-entry" id="preview-050">
+          <header>
+            <p class="devlog-date"><time datetime="2026-12-28">28 December 2026</time> (Preview 0.5.0)</p>
+            <h2>OpenFA Store and the first patrol over Kepler Foundry</h2>
+          </header>
+
+          <p>The missile tutorials need several add-ons. Until now, you had to work out which files were missing. In 0.5.0, select <a href="../extensions/index.html#pkg-openfa.missile-tutorials">Missile Tutorials</a> in <strong>OpenFA Store</strong> on the main menu. The game finds the missing packages and downloads them together.</p>
+          <p>In the new demo, <a href="../extensions/index.html#pkg-openfa.automation-showcase">The Supply Line</a>, Kepler Mine keeps four units of selenium and sends eight to Kepler Foundry. That’s enough for two fighters. The shipyard still sits idle. The vehicle budget is 10,500 credits short, and construction only starts when Nadia Sato transfers the money. You can now see where she found it in Funds.</p>
+          <div class="entry-gallery">
+            <figure class="framed-media">
+              <a href="../assets/images/store/automation.png"><img src="../assets/images/store/automation.png" alt="Automatic selenium transfer from Kepler Mine to Kepler Foundry" width="640" height="480" loading="lazy" decoding="async"></a>
+              <figcaption>The mine ships only the surplus. Four units stay behind.</figcaption>
+            </figure>
+            <figure class="framed-media">
+              <a href="../assets/images/store/kepler-patrol.png"><img src="../assets/images/store/kepler-patrol.png" alt="A fighter to the left of the buildings at Kepler Foundry" width="640" height="480" loading="lazy" decoding="async"></a>
+              <figcaption>The first patrol over the Foundry. Look for the fighter on the left.</figcaption>
+            </figure>
+          </div>
+          <p>After combat, one fighter lands for repairs and takes off again. To follow the same ship through the whole manoeuvre, right-click it in Quick Ships or use the camera button.</p>
+          <p>Windows and Linux can now update the game in place and roll back if it fails to start. On macOS, download the full release archive.</p>
+          <p><a href="https://github.com/ender-dev-pl/openfa-preview/releases/tag/0.5.0-dev" rel="external">Release notes and downloads (OpenFA 0.5.0)</a></p>
+        </article>
+
+        <article class="journal-entry" id="fragile-allegiance-30">
+          <header>
+            <p class="devlog-date"><time datetime="2026-12-25">25 December 2026</time></p>
+            <h2>30 years of Fragile Allegiance</h2>
+            <p>Thirty years ago, Fragile Allegiance arrived for the 1996 Christmas season.</p>
+          </header>
+
+          <p>Gremlin Interactive took asteroid mining from the Amiga’s <em>K240</em> to the PC. A new colony started with familiar problems: keeping the lights on, finding enough ore and deciding what to build next. Then a neighbour made you an offer, or you fitted an Asteroid Engine and turned the colony itself into a threat.</p>
+          <p>That is what makes <em>Fragile Allegiance</em> worth remembering. The rock you spent the evening turning into a home could become part of a plan as audacious as sending it across the sector.</p>
+
+          <figure class="framed-media entry-media">
+            <a href="../assets/images/fragile-allegiance-30/original-colony.png"><img src="../assets/images/fragile-allegiance-30/original-colony.png" alt="An asteroid colony in the original Fragile Allegiance" width="646" height="512" loading="lazy" decoding="async"></a>
+            <figcaption><strong>The original game</strong> A mining colony in Fragile Allegiance.</figcaption>
+          </figure>
+
+          <p>For more on the games’ Amiga roots and the 1996 release, see the <a href="https://tetracorp.github.io/k240/history/development.html" rel="external">development history of K240 and Fragile Allegiance</a>.</p>
+        </article>
+
+        <article class="journal-entry" id="preview-046">
+          <header>
+            <p class="devlog-date"><time datetime="2026-12-25">25 December 2026</time> (Preview 0.4.6)</p>
+            <h2>Fleet control and colony automation</h2>
+            <p>See what changed for fleet commanders, shipyards and ore transport in preview 0.4.6.</p>
+          </header>
+
+          <ul>
+            <li><strong>Fleets and AI.</strong> Fleet Control lists all your fleets. Selecting one on the strategic map opens its controls, including when it is stationed at a hostile asteroid. Single-player AI can establish new colonies, which start operating when their CPU is complete.</li>
+            <li><strong>Ship production.</strong> Surface shipyards and orbital docks support recurring orders and can automatically launch completed ships. In recurring mode the first slot shows the current build and the second lets you edit the repeat design. Replacing pending orders requires confirmation.</li>
+            <li><strong>Ore transfer.</strong> Choose an automatic transfer destination on the map. A slider for each ore sets the minimum stock to keep at the colony, with a separate option to turn that reserve off.</li>
+            <li><strong>Accountants.</strong> The optional package lets you assign budgets and set eligible funding sources and transfer limits. Accountants use the remaining project cost when funding construction. Hired accountants appear in Personnel.</li>
+          </ul>
+          <p>Version 0.4.6 also fixes a freeze when opening an asteroid under attack. The 0.4.5 hotfix fixed Linux startup, swapped transporter cargo controls and colony infrastructure during strikes.</p>
+          <p><a href="https://github.com/ender-dev-pl/openfa-preview/releases/tag/0.4.4-dev" rel="external">Release 0.4.4</a>, <a href="https://github.com/ender-dev-pl/openfa-preview/releases/tag/0.4.5-dev" rel="external">Hotfix 0.4.5</a> and <a href="https://github.com/ender-dev-pl/openfa-preview/releases/tag/0.4.6-dev" rel="external">Release 0.4.6</a></p>
+        </article>
+
+        <article class="journal-entry" id="packages-in-practice">
+          <header>
+            <p class="devlog-date"><time datetime="2026-12-25">25 December 2026</time> (Preview 0.4.6)</p>
+            <h2>Optional packages in practice</h2>
+          </header>
+
+          <p id="install-old-smuggler">The desktop Package Editor lets you open an <code>.ofapkg</code> file, edit its contents and export your own version. Open <a href="../extensions/index.html#pkg-openfa.smuggler">Old Smuggler</a>, for example, to read Lifter’s CV and compare his portrait in Classic and OpenFA3D.</p>
+          <p>With the <strong>Trader Nav Data</strong> package enabled, Traders offer reports covering areas from 3×3 to 5×5 cells. Anonymous data costs 1,000 credits per cell. Reports with asteroid ownership cost 1,100 credits per cell. You can toggle purchased reports on the strategic map and minimap. Your own sensors clear individual cells from the black-market overlay as they verify the area.</p>
+          <p>Version 0.4.6 required manual installation. Since <a href="#preview-050">0.5.0</a>, you can also download add-ons in the game.</p>
+        </article>
+
+        <article class="journal-entry" id="preview-042">
+          <header>
+            <p class="devlog-date"><time datetime="2026-11-13">13 November 2026</time> (Preview 0.4.2)</p>
+            <h2>New Rigellian ships in OpenFA3D</h2>
+          </header>
+
+          <p>With the desktop interface at 1× scale, selecting another faction’s asteroid as the target of a missile salvo could crash OpenFA3D. In 0.4.2 you can finish issuing the order.</p>
+          <p>The Rigellian fleet also has new models for the Lazzaro, Delphini and Transporter.</p>
+          <p><a href="https://github.com/ender-dev-pl/openfa-preview/releases/tag/0.4.2-dev" rel="external">Release notes and downloads (OpenFA 0.4.2)</a></p>
+        </article>
+
+        <article class="journal-entry" id="shipyard">
+          <header>
+            <p class="devlog-date"><time datetime="2026-11-07">07 November 2026</time> (Preview 0.4.1)</p>
+            <h2>Super zoom: watch the Ship Yard in action</h2>
+            <p>Maximum zoom has increased to 8x</p>
+          </header>
+
+          <p>The new renderer lets you zoom in much closer - and you are given a reason to.</p>
+          <p>Have you ever wondered how ships built in a surface Ship Yard reach the underground hangar? Now you can watch it happen.</p>
+
+          <figure class="framed-media entry-media">
+            <div class="video-frame" data-video-id="91_CZCdXD3A" data-video-title="Detailed ship yard">
+              <a class="video-link" href="https://www.youtube.com/watch?v=91_CZCdXD3A" target="_blank" rel="external noopener"><img src="https://i.ytimg.com/vi/91_CZCdXD3A/hqdefault.jpg" alt="" loading="lazy"><span class="video-play">Watch on YouTube</span></a>
+            </div>
+            <figcaption><strong>Detailed ship yard</strong> 7 November teaser; Watch a ship being built. <a href="https://www.youtube.com/watch?v=91_CZCdXD3A" rel="external">Video on YouTube</a>.</figcaption>
+          </figure>
+
+          <p><a href="https://github.com/ender-dev-pl/openfa-preview/releases/tag/0.4.1-dev" rel="external">Release notes and download (Preview 0.4.1)</a>.</p>
+        </article>
+
+        <article class="journal-entry" id="openfa3d">
+          <header>
+            <p class="devlog-date"><time datetime="2026-11-04">04 November 2026</time> (Preview 0.3.0)</p>
+            <h2>Version numbering reset. And also OpenFA3D</h2>
+            <p>3D assets are now bundled and used by default.</p>
+          </header>
+
+          <p>The 3D assets are distributed in the openfa3d.ofapkg package. Together with the new 3D renderer, they provide an alternative to the legacy graphics.</p>
+          <p>Audio still needs original Fragile Allegiance files and there are no plans to change it.</p>
+          <p>Players can switch between 3D and oldschool look whenever they want.</p>
+
+          <figure class="framed-media entry-media">
+            <div class="video-frame" data-video-id="64PTVLBWbfU" data-video-title="OpenFA3D raw gameplay recording">
+              <a class="video-link" href="https://www.youtube.com/watch?v=64PTVLBWbfU" target="_blank" rel="external noopener"><img src="https://i.ytimg.com/vi/64PTVLBWbfU/hqdefault.jpg" alt="" loading="lazy"><span class="video-play">Watch on YouTube</span></a>
+            </div>
+            <figcaption><strong>New graphics</strong> 4 November teaser; OpenFA3D in real action. <a href="https://www.youtube.com/watch?v=64PTVLBWbfU" rel="external">Video on YouTube</a>.</figcaption>
+          </figure>
+
+          <p><a href="https://github.com/ender-dev-pl/openfa-preview/releases/tag/0.3.0-dev" rel="external">Release notes and download (Preview 0.3.0)</a>.</p>
+        </article>
+
         <article class="journal-entry" id="play-store-assets">
           <header>
             <p class="devlog-date"><time datetime="2026-10-28">28 October 2026</time></p>
             <h2>OpenFA's application got rejected by Play Store</h2>
-            <p class="entry-lead">because it does not launch without assets. So let's make some.</p>
+            <p>because it does not launch without assets. So let's make some.</p>
           </header>
           <div class="entry-gallery">
             <figure class="framed-media">
               <a href="https://raw.githubusercontent.com/ender-dev-pl/openfa-assets/main/gallery/media/docs/assets/bootstrap-3d/terran-refined/pb20/front-quarter.png" aria-label="Open the full-resolution image: Terran CPU"><img src="https://raw.githubusercontent.com/ender-dev-pl/openfa-assets/main/gallery/media/docs/assets/bootstrap-3d/terran-refined/pb20/front-quarter.png" alt="Refined Terran CPU 3D model, PB20" width="768" height="768" loading="lazy" decoding="async"></a>
-              <figcaption><strong>Terran CPU · refined 3D model</strong></figcaption>
+              <figcaption><strong>Terran CPU (refined 3D model)</strong></figcaption>
             </figure>
             <figure class="framed-media">
               <a href="https://raw.githubusercontent.com/ender-dev-pl/openfa-assets/main/gallery/media/docs/assets/bootstrap-3d/terran-refined/pb07/front-quarter.png" aria-label="Open the full-resolution image: Terran Weapons Factory"><img src="https://raw.githubusercontent.com/ender-dev-pl/openfa-assets/main/gallery/media/docs/assets/bootstrap-3d/terran-refined/pb07/front-quarter.png" alt="Refined Terran Weapons Factory 3D model, PB07" width="768" height="768" loading="lazy" decoding="async"></a>
-              <figcaption><strong>Terran Weapons Factory · refined 3D model</strong></figcaption>
+              <figcaption><strong>Terran Weapons Factory (refined 3D model)</strong></figcaption>
             </figure>
           </div>
         </article>
 
         <article class="journal-entry" id="trade-teaser">
-          <p class="eyebrow">A glimpse of a possible future</p>
+          <p class="devlog-date">A glimpse of a possible future</p>
           <header>
             <h2>Perhaps traders won&rsquo;t always be just a menu away.</h2>
-            <p class="entry-lead">
+            <p>
               The way trade works in OpenFA may look quite different someday.
             </p>
           </header>
@@ -131,14 +265,13 @@
               <figcaption><strong>&hellip;and not every visitor looks the same.</strong></figcaption>
             </figure>
           </div>
-
         </article>
 
         <article class="journal-entry" id="interceptor-tutorial">
           <header>
-            <p class="devlog-date"><time datetime="2026-10-08">8 October 2026</time> · Tutorial</p>
+            <p class="devlog-date"><time datetime="2026-10-08">8 October 2026</time> (Tutorial)</p>
             <h2>An Interceptor against incoming missiles</h2>
-            <p class="entry-lead">A short tutorial shows the Interceptor missile, missile silo mode and the minimap in action.</p>
+            <p>A short tutorial shows the Interceptor missile, missile silo mode and the minimap in action.</p>
           </header>
 
           <p>Published after preview 0.658.6, this video is a separate look at ongoing development.</p>
@@ -153,9 +286,9 @@
 
         <article class="journal-entry" id="preview-0658">
           <header>
-            <p class="devlog-date"><time datetime="2026-10-07">7 October 2026</time> · Preview 0.658.6</p>
+            <p class="devlog-date"><time datetime="2026-10-07">7 October 2026</time> (Preview 0.658.6)</p>
             <h2>More room to play, faster ways to navigate</h2>
-            <p class="entry-lead">Quick navigation, a minimap and detachable panels make the expanded game view easier to use.</p>
+            <p>Quick navigation, a minimap and detachable panels make the expanded game view easier to use.</p>
           </header>
 
           <p>The quick navigation menu previews an asteroid's vital information, while panels can be detached from the classic interface and moved over the game world. This preview also includes performance and widescreen improvements, plus a working Android APK alongside the Windows, Linux and Apple Silicon builds.</p>
@@ -168,17 +301,14 @@
             <figcaption><strong>New features in motion</strong> Wider view, quick navigation, minimap, detachable panels. <a href="https://www.youtube.com/watch?v=dq_ayn3r1tM" rel="external">Video on YouTube</a>.</figcaption>
           </figure>
 
-          <div class="entry-result">
-            <p class="label">Preview 0.658.6</p>
-            <p><a href="https://github.com/ender-dev-pl/openfa-preview/releases/tag/0.658.6-dev" rel="external">Read the release notes and download the preview</a>.</p>
-          </div>
+          <p><a href="https://github.com/ender-dev-pl/openfa-preview/releases/tag/old-0.658.6-dev" rel="external">Release notes and download (Preview 0.658.6)</a>.</p>
         </article>
 
         <article class="journal-entry" id="preview-0597">
           <header>
-            <p class="devlog-date"><time datetime="2026-09-23">23 September 2026</time> · Preview 0.597.22</p>
+            <p class="devlog-date"><time datetime="2026-09-23">23 September 2026</time> (Preview 0.597.22)</p>
             <h2>A wider world, with the original interface intact</h2>
-            <p class="entry-lead">The asteroid view can extend beyond the original 640&times;480 area while the legacy UI stays sharp and pixel-perfect.</p>
+            <p>The asteroid view can extend beyond the original 640&times;480 area while the legacy UI stays sharp and pixel-perfect.</p>
           </header>
 
           <p>Players can zoom and drag across the asteroid surface, pan the strategic map directly, and adjust UI scale separately from world zoom. Extended terrain, parallax and restored star variation support the larger view. Fleet orders and multi-leg routes received fixes based on community reports.</p>
@@ -191,17 +321,14 @@
             <figcaption><strong>Widescreen</strong> 4 October teaser; also includes later work on Friendly Fire and agents. <a href="https://www.youtube.com/watch?v=IbBVhScxKjA" rel="external">Video on YouTube</a>.</figcaption>
           </figure>
 
-          <div class="entry-result">
-            <p class="label">Preview 0.597.22</p>
-            <p><a href="https://github.com/ender-dev-pl/openfa-preview/releases/tag/0.597.22-dev" rel="external">Read the full release notes and download the preview</a>.</p>
-          </div>
+          <p><a href="https://github.com/ender-dev-pl/openfa-preview/releases/tag/old-0.597.22-dev" rel="external">Release notes and download (Preview 0.597.22)</a>.</p>
         </article>
 
         <article class="journal-entry" id="preview-0525">
           <header>
-            <p class="devlog-date"><time datetime="2026-09-15">15 September 2026</time> · Preview 0.525.2</p>
+            <p class="devlog-date"><time datetime="2026-09-15">15 September 2026</time> (Preview 0.525.2)</p>
             <h2>Community fixes and a macOS build</h2>
-            <p class="entry-lead">As more players tried each preview, their reports helped uncover bugs missed in earlier releases. Preview 0.525.2 also added a self-contained macOS ARM64 package.</p>
+            <p>As more players tried each preview, their reports helped uncover bugs missed in earlier releases. Preview 0.525.2 also added a self-contained macOS ARM64 package.</p>
           </header>
 
           <p>Selected fixes:</p>
@@ -214,17 +341,14 @@
             <li>Missile Control target selection.</li>
           </ul>
 
-          <div class="entry-result">
-            <p class="label">Preview 0.525.2</p>
-            <p><a href="https://github.com/ender-dev-pl/openfa-preview/releases/tag/0.525.2-dev" rel="external">Read the release notes and download the preview</a>.</p>
-          </div>
+          <p><a href="https://github.com/ender-dev-pl/openfa-preview/releases/tag/old-0.525.2-dev" rel="external">Release notes and download (Preview 0.525.2)</a>.</p>
         </article>
 
         <article class="journal-entry" id="asteroid-engines">
           <header>
-            <p class="devlog-date"><time datetime="2026-09-13">13 September 2026</time> · Preview 0.495 · Original-game reconstruction</p>
+            <p class="devlog-date"><time datetime="2026-09-13">13 September 2026</time> (Preview 0.495, Original-game reconstruction)</p>
             <h2>Asteroid Engines recovered</h2>
-            <p class="entry-lead">
+            <p>
               Preview 0.495 restores working Asteroid Engines controls and lets the player actually change an asteroid's movement.
             </p>
           </header>
@@ -243,39 +367,28 @@
             </figure>
           </div>
 
-          <div class="entry-result">
-            <p class="label">Public preview 0.495</p>
-            <p>Asteroid Engines, strategic movement commands and the localized control screen are available in the 13 September preview.</p>
-          </div>
+          <p>Asteroid Engines, strategic movement commands and the localized control screen are available in the 13 September preview.</p>
         </article>
 
         <article class="journal-entry" id="first-community-feedback">
           <header>
-            <p class="devlog-date"><time datetime="2026-09-11">11</time>&ndash;<time datetime="2026-09-13">13 September 2026</time> · Community</p>
+            <p class="devlog-date"><time datetime="2026-09-11">11</time>&ndash;<time datetime="2026-09-13">13 September 2026</time> (Community)</p>
             <h2>First community-driven fixes</h2>
-            <p class="entry-lead">
+            <p>
               Preview 0.478 triggered the first real external testing cycle of OpenFA.
             </p>
           </header>
 
           <p>
-            Players testing the 10 September build reported several problems that had escaped the existing replay and regression coverage. The reports were reproduced, fixed and folded into the next public preview rather than remaining as developer-only observations.
+            Players testing the 10 September build reported issues the existing tests had missed. The fixes shipped in preview 0.495.
           </p>
-          <p>
-            That makes the step from 0.478 to 0.495 the first complete public feedback loop for the project: <strong>release &rarr; external testing &rarr; reported problems &rarr; verified fixes &rarr; next release</strong>.
-          </p>
-
-          <div class="entry-result">
-            <p class="label">Community testing becomes part of development</p>
-            <p>Preview 0.495 is the first OpenFA build to include fixes driven directly by feedback from public nightly users.</p>
-          </div>
         </article>
 
         <article class="journal-entry" id="huge-maps">
           <header>
-            <p class="devlog-date"><time datetime="2026-09-10">10 September 2026</time> · Core</p>
+            <p class="devlog-date"><time datetime="2026-09-10">10 September 2026</time> (Core)</p>
             <h2>Huge maps</h2>
-            <p class="entry-lead">
+            <p>
               OpenFA game worlds are no longer limited to the scale of the original <em>Fragile Allegiance</em> arena.
             </p>
           </header>
@@ -294,17 +407,14 @@
             </figure>
           </div>
 
-          <div class="entry-result">
-            <p class="label">Preview 0.478</p>
-            <p>The 10 September preview is the first public build to expose the enlarged strategic-map foundation.</p>
-          </div>
+          <p>The 10 September preview (0.478) is the first public build to expose the enlarged strategic-map foundation.</p>
         </article>
 
         <article class="journal-entry" id="ofapkg-missiles">
           <header>
-            <p class="devlog-date"><time datetime="2026-09-10">10 September 2026</time> · Preview 0.478 · Package extensions</p>
+            <p class="devlog-date"><time datetime="2026-09-10">10 September 2026</time> (Preview 0.478, Package extensions)</p>
             <h2>Packages extend gameplay, not just catalogues</h2>
-            <p class="entry-lead">
+            <p>
               The package system is now being used for optional mechanics and presentation, not only for reconstructing the original content catalogue.
             </p>
           </header>
@@ -327,17 +437,14 @@
             </figure>
           </div>
 
-          <div class="entry-result">
-            <p class="label">Extension boundary proven in gameplay</p>
-            <p>New gameplay elements can be added as separate packages without changing the standard Fragile Allegiance experience.</p>
-          </div>
+          <p>New gameplay elements can be added as separate packages without changing the standard Fragile Allegiance experience.</p>
         </article>
 
         <article class="journal-entry" id="surface-information-layers">
           <header>
-            <p class="devlog-date"><time datetime="2026-09-08">8 September 2026</time> · Package extensions</p>
+            <p class="devlog-date"><time datetime="2026-09-08">8 September 2026</time> (Package extensions)</p>
             <h2>Surface planning and status layers</h2>
-            <p class="entry-lead">
+            <p>
               Optional package-defined HUD layers can expose information that the original interface kept difficult to inspect.
             </p>
           </header>
@@ -372,17 +479,14 @@
             </figure>
           </div>
 
-          <div class="entry-result">
-            <p class="label">Read-only extensions</p>
-            <p>The overlays only show extra information. They do not change the rules of the original game.</p>
-          </div>
+          <p>The overlays only show extra information. They do not change the rules of the original game.</p>
         </article>
 
         <article class="journal-entry" id="legacy-networking">
           <header>
-            <p class="devlog-date"><time datetime="2026-09-03">3 September 2026</time> · Original-game research</p>
+            <p class="devlog-date"><time datetime="2026-09-03">3 September 2026</time> (Original-game research)</p>
             <h2>We now understand how the original multiplayer worked</h2>
-            <p class="entry-lead">
+            <p>
               The original Fragile Allegiance multiplayer has been studied far enough to explain how several players stayed in the same synchronized game.
             </p>
           </header>
@@ -391,20 +495,15 @@
             We now know how players joined a session, how one machine coordinated the game, how commands reached every participant and how the game tried to recover when synchronization went wrong. The old connection methods used by the DOS release have also been identified.
           </p>
           <p>
-            This does not mean multiplayer is already playable in OpenFA. It does mean the important rules are now known, so a modern multiplayer implementation can be built without guessing how the original behaved.
+            Multiplayer in OpenFA is still future work.
           </p>
-
-          <div class="entry-result">
-            <p class="label">Recovered protocol behaviour</p>
-            <p>Future multiplayer work can now follow known rules instead of relying on trial and error.</p>
-          </div>
         </article>
 
         <article class="journal-entry" id="first-public-preview">
           <header>
-            <p class="devlog-date"><time datetime="2026-09-01">1 September 2026</time> · Preview 0.370</p>
+            <p class="devlog-date"><time datetime="2026-09-01">1 September 2026</time> (Preview 0.370)</p>
             <h2>First public release</h2>
-            <p class="entry-lead">
+            <p>
               OpenFA leaves the development environment for the first time as a downloadable community-testing build.
             </p>
           </header>
@@ -416,17 +515,14 @@
             The preview requires a locally installed legal copy of the original game and uses <code>First-Run.ps1</code> to select its assets. The source repository remains private for now; feedback and reproducible bug reports are collected through the public preview project.
           </p>
 
-          <div class="entry-result">
-            <p class="label">Public testing begins</p>
-            <p>0.370 establishes the preview-release line: testable builds without presenting the reconstruction as a finished product.</p>
-          </div>
+          <p>0.370 establishes the preview-release line: testable builds without presenting the reconstruction as a finished product.</p>
         </article>
 
         <article class="journal-entry" id="ofapkg-extension-system">
           <header>
-            <p class="devlog-date"><time datetime="2026-08-31">31 August 2026</time> · Extension system</p>
+            <p class="devlog-date"><time datetime="2026-08-31">31 August 2026</time> (Extension system)</p>
             <h2><code>.ofapkg</code> grows into a full mod and extension system</h2>
-            <p class="entry-lead">
+            <p>
               Packages started as a way to describe the construction catalogue. They can now do much more.
             </p>
           </header>
@@ -438,17 +534,14 @@
             Packages are not separate programs running inside the game. They use features already provided by the engine and configure them with data. That makes it possible to add new missiles, surface overlays, industry systems and other ideas while keeping the faithful original game as a separate content set.
           </p>
 
-          <div class="entry-result">
-            <p class="label">From reconstruction to an extensible game</p>
-            <p>Fragile Allegiance remains the baseline, while extra content and new ideas can now be added separately and enabled only when the player wants them.</p>
-          </div>
+          <p>Fragile Allegiance remains the baseline, while extra content and new ideas can now be added separately and enabled only when the player wants them.</p>
         </article>
 
         <article class="journal-entry" id="tutorial-2-complete">
           <header>
-            <p class="devlog-date"><time datetime="2026-08-23">23 August 2026</time> · Tutorial 2</p>
+            <p class="devlog-date"><time datetime="2026-08-23">23 August 2026</time> (Tutorial 2)</p>
             <h2>Tutorial 2 complete</h2>
-            <p class="entry-lead">
+            <p>
               The recovered Ship Construction lesson now runs from start to finish.
             </p>
           </header>
@@ -487,17 +580,14 @@
             </figure>
           </div>
 
-          <div class="entry-result">
-            <p class="label">Verified in the client</p>
-            <p>All 272 recovered actions completed in the target client with original assets and narration.</p>
-          </div>
+          <p>All 272 recovered actions completed in the target client with original assets and narration.</p>
         </article>
 
         <article class="journal-entry" id="tutorial-1-complete">
           <header>
-            <p class="devlog-date"><time datetime="2026-08-18">18 August 2026</time> · Tutorial 1</p>
+            <p class="devlog-date"><time datetime="2026-08-18">18 August 2026</time> (Tutorial 1)</p>
             <h2>Tutorial 1 complete</h2>
-            <p class="entry-lead">
+            <p>
               The full Colony Building lesson now plays in OpenFA.
             </p>
           </header>
@@ -528,17 +618,14 @@
             </figure>
           </div>
 
-          <div class="entry-result">
-            <p class="label">Verified in the client</p>
-            <p>All 200 recovered actions completed in the target client with original assets and narration.</p>
-          </div>
+          <p>All 200 recovered actions completed in the target client with original assets and narration.</p>
         </article>
 
         <article class="journal-entry" id="tutorial-1-construction">
           <header>
-            <p class="devlog-date"><time datetime="2026-08-13">13 August 2026</time> · Tutorial 1</p>
+            <p class="devlog-date"><time datetime="2026-08-13">13 August 2026</time> (Tutorial 1)</p>
             <h2>Tutorial 1: colony building</h2>
-            <p class="entry-lead">The recovered lesson has reached the Construction menu and asteroid surface.</p>
+            <p>The recovered lesson has reached the Construction menu and asteroid surface.</p>
           </header>
 
           <p>
@@ -552,17 +639,14 @@
             <figure class="framed-media"><a href="../assets/images/devlog-tutorial1-building-placement.png" aria-label="Open the full-resolution Tutorial 1 building placement"><img src="../assets/images/devlog-tutorial1-building-placement.png" alt="OpenFA Tutorial 1 placing building scaffolding near the Sky Hook" width="640" height="480" loading="lazy" decoding="async"></a><figcaption><strong>Placement</strong> Scaffolding shows construction progress on the surface.</figcaption></figure>
           </div>
 
-          <div class="entry-result">
-            <p class="label">Implemented path</p>
-            <p>Catalogue selection and surface placement use the same commands as ordinary play.</p>
-          </div>
+          <p>Catalogue selection and surface placement use the same commands as ordinary play.</p>
         </article>
 
         <article class="journal-entry" id="tutorial-1-funds">
           <header>
-            <p class="devlog-date"><time datetime="2026-08-06">6 August 2026</time> · Tutorial 1</p>
+            <p class="devlog-date"><time datetime="2026-08-06">6 August 2026</time> (Tutorial 1)</p>
             <h2>Tutorial 1: map and funds</h2>
-            <p class="entry-lead">The first recovered sequence now reaches the colony finance screen.</p>
+            <p>The first recovered sequence now reaches the colony finance screen.</p>
           </header>
 
           <p>
@@ -579,23 +663,20 @@
             <figure class="framed-media"><a href="../assets/images/devlog-tutorial1-budget-transfer.png" aria-label="Open the full-resolution Tutorial 1 budget transfer"><img src="../assets/images/devlog-tutorial1-budget-transfer.png" alt="OpenFA Tutorial 1 demonstrating a drag on a finance allocation bar" width="640" height="480" loading="lazy" decoding="async"></a><figcaption><strong>Transfer</strong> Dragging the bar really moves money between the funds.</figcaption></figure>
           </div>
 
-          <div class="entry-result">
-            <p class="label">Recovered scope</p>
-            <p>Map navigation, account descriptions and budget controls follow the original action stream.</p>
-          </div>
+          <p>Map navigation, account descriptions and budget controls follow the original action stream.</p>
         </article>
 
         <article class="journal-entry" id="first-world">
           <header>
-            <p class="devlog-date"><time datetime="2026-07-31">31 July 2026</time> · World reconstruction</p>
+            <p class="devlog-date"><time datetime="2026-07-31">31 July 2026</time> (World reconstruction)</p>
             <h2>The first reconstructed world</h2>
-            <p class="entry-lead">
+            <p>
               The same original save can now be shown both as an asteroid colony and as a world on the strategic map.
             </p>
           </header>
 
           <p>
-            OpenFA reads asteroids, factions, buildings, ships, personnel and diplomacy from original saved games. Parts that are not yet understood are preserved so nothing is lost. The colonies shown here therefore come from real saves rather than hand-made demo data.
+            OpenFA reads asteroids, factions, buildings, ships, personnel and diplomacy from original saved games. Parts that are not yet understood are preserved so nothing is lost.
           </p>
           <p>
             The asteroid surface, buildable areas and strategic map all use the same world data. What the player sees and clicks therefore matches the reconstructed game state.
@@ -607,59 +688,39 @@
             <figure class="framed-media"><a href="../assets/images/comparison-map.png" aria-label="Open the full-resolution strategic map comparison"><img src="../assets/images/comparison-map.png" alt="Original strategic map beside the OpenFA reconstruction" width="1283" height="509" loading="lazy" decoding="async"></a><figcaption><strong>Strategic map</strong> Recovered scale, ownership and sensors.</figcaption></figure>
           </div>
 
-          <div class="entry-result">
-            <p class="label">Confirmed result</p>
-            <p>Map origin and cell pitch match the reference; zoomed asteroid centres differ by at most one pixel.</p>
-          </div>
+          <p>Map origin and cell pitch match the reference; zoomed asteroid centres differ by at most one pixel.</p>
         </article>
 
         <article class="journal-entry" id="foundations">
           <header>
-            <p class="devlog-date"><time datetime="2026-07-16">16 July 2026</time> · Foundations</p>
+            <p class="devlog-date"><time datetime="2026-07-16">16 July 2026</time> (Foundations)</p>
             <h2>Foundations of the reconstruction</h2>
-            <p class="entry-lead">
-              The project starts with two simple rules: do not guess how the game works, and do not redistribute assets that belong to the original.
+            <p>
+              The first step was reading the game data and drawing it in a new engine.
             </p>
           </header>
 
-          <p>
-            Screenshots show how the game should look. The program, its data and saved games help explain why it behaves the way it does.
-          </p>
           <p>
             OpenFA does not redistribute the original graphics, sounds or videos. They are loaded from a legally installed copy of Fragile Allegiance selected by the player.
           </p>
           <p>
             Even at this early stage, game content is being separated from the engine itself. That idea later grows into the <code>.ofapkg</code> format now used for mods and optional extensions.
           </p>
-          <p>
-            AI helps navigate the decompilation. Tests replay asset, save and simulation cases; generated explanations remain hypotheses.
-          </p>
 
           <div class="entry-gallery">
-            <figure class="framed-media"><a href="../assets/images/original-main-menu.png" aria-label="Open the full-resolution original main menu reference"><img src="../assets/images/original-main-menu.png" alt="Original Fragile Allegiance main menu used as interface reference" width="640" height="480" loading="lazy" decoding="async"></a><figcaption><strong>Reference capture</strong> Visible layout and control states.</figcaption></figure>
+            <figure class="framed-media"><a href="../assets/images/original-main-menu.png" aria-label="Open the full-resolution original main menu reference"><img src="../assets/images/original-main-menu.png" alt="Original Fragile Allegiance main menu used as interface reference" width="642" height="507" loading="lazy" decoding="async"></a><figcaption><strong>Reference capture</strong> Visible layout and control states.</figcaption></figure>
             <figure class="framed-media"><a href="../assets/images/comparison-building.png" aria-label="Open the full-resolution construction catalogue comparison"><img src="../assets/images/comparison-building.png" alt="Original construction catalogue beside OpenFA" width="1289" height="513" loading="lazy" decoding="async"></a><figcaption><strong>The same game, a new engine</strong> OpenFA uses the original assets while recreating the behaviour in its own code.</figcaption></figure>
           </div>
+        </article>
 
-          <div class="entry-result">
-            <p class="label">Working rule</p>
-            <p>A screenshot can show what something looks like. To know how it really works, the project needs the program, data, a saved game or a repeatable test in the original.</p>
-         </div>
-       </article>
-        <article class="journal-entry origin-entry" id="origin">
+        <article class="journal-entry" id="origin">
           <header>
-            <p class="devlog-date"><time datetime="2023-09-23">23 September 2023</time> · The beginning</p>
+            <p class="devlog-date"><time datetime="2023-09-23">23 September 2023</time> (The beginning)</p>
             <h2>The first decoded image</h2>
-            <p class="entry-lead">
+            <p>
               OpenFA began with a decoder for the original intro graphics.
             </p>
           </header>
-
-          <div class="origin-signal" aria-label="The first OpenFA experiment decoded simple 256 files with Python">
-            <span>Fragile Allegiance</span>
-            <strong>.256</strong>
-            <span>Python decoder</span>
-            <strong>pixels</strong>
-          </div>
 
           <p>
             On 23 September 2023, a Python script decoded simple <code>.256</code>
@@ -668,7 +729,6 @@
           </p>
 
           <section class="history-artifacts" aria-labelledby="history-artifacts-title">
-            <p class="eyebrow">Original-game research artefacts</p>
             <h3 id="history-artifacts-title">Results from the first decoder experiments</h3>
             <p class="history-artifacts-intro">
               Early decoder output: incorrect palettes, offset tests and the final VGA conversion.
@@ -715,7 +775,6 @@
           </section>
 
           <section class="research-history" aria-labelledby="research-history-title">
-            <p class="eyebrow">Early research timeline</p>
             <h3 id="research-history-title">From one file to the rendering pipeline</h3>
 
             <div class="research-timeline">
@@ -770,26 +829,10 @@
           <p>
             The current codebase came later; the 2023 files remain decoder references.
           </p>
-
-          <div class="entry-result">
-            <p class="label">Initial result</p>
-            <p>First working OpenFA research tool.</p>
-          </div>
         </article>
 
       </div>
     </div>
-
-    <section class="closing-section compact-closing">
-      <p class="eyebrow">Project updates</p>
-      <h2>More entries will be added as work is verified</h2>
-      <p>Follow current preview builds, development videos and community discussion alongside the verified journal entries.</p>
-      <div class="hero-actions centered-actions">
-        <a class="button button-primary" href="../index.html">OpenFA overview</a>
-        <a class="button button-secondary" href="https://github.com/ender-dev-pl/openfa-preview/releases" rel="external">Preview releases</a>
-        <a class="button button-secondary" href="https://discord.gg/fzKvrmxVf" rel="external">Join Discord</a>
-      </div>
-    </section>
   </main>
 
   <footer class="site-footer">
@@ -816,6 +859,7 @@
       commentary and visual comparison.
     </p>
   </footer>
+  <script src="../assets/archive.js" defer></script>
   <script src="../assets/video-embeds.js" defer></script>
 </body>
 </html>

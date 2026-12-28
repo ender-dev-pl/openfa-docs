@@ -1,10 +1,9 @@
-
 <!doctype html>
 <html lang="pl">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090b0d">
+  <meta name="theme-color" content="#0d1013">
   <meta name="description" content="OpenFA to niezależna rekonstrukcja Fragile Allegiance oparta na analizie oryginalnego programu, danych i zapisów gry.">
   <link rel="canonical" href="https://ender-dev-pl.github.io/openfa-docs/pl/">
   <link rel="alternate" hreflang="en" href="https://ender-dev-pl.github.io/openfa-docs/">
@@ -15,7 +14,7 @@
   <meta property="og:locale" content="pl_PL">
   <meta property="og:locale:alternate" content="en_GB">
   <meta property="og:title" content="OpenFA: Rekonstrukcja Fragile Allegiance">
-  <meta property="og:description" content="Dziennik prac i zweryfikowane wyniki niezależnej rekonstrukcji Fragile Allegiance.">
+  <meta property="og:description" content="Dziennik prac nad niezależną rekonstrukcją Fragile Allegiance.">
   <meta property="og:image" content="https://ender-dev-pl.github.io/openfa-docs/assets/images/comparison-surface.png">
   <meta property="og:image:width" content="1291">
   <meta property="og:image:height" content="511">
@@ -40,10 +39,8 @@
       <span>OpenFA</span>
     </a>
     <nav class="site-nav" aria-label="Główna nawigacja">
-      <a href="#original-game">Gra</a>
-      <a href="#reconstruction">OpenFA</a>
-      <a href="#progress">Postęp</a>
       <a href="devlog/index.html">Dziennik</a>
+      <a href="extensions/index.html">Rozszerzenia</a>
       <a href="#models">Modele 3D</a>
       <a href="#faq">FAQ</a>
       <a class="language-switch" href="../index.html" hreflang="en" lang="en" aria-label="Przejdź do wersji angielskiej">EN</a>
@@ -51,318 +48,50 @@
   </header>
 
   <main id="main">
-    <section class="hero" id="top">
-      <div class="hero-copy">
-        <p class="eyebrow">Niezależna rekonstrukcja <em>Fragile Allegiance</em></p>
-        <h1>
-          <a href="https://www.openttd.org/" rel="external">OpenTTD</a> istnieje.
-          <a href="https://www.openra.net/" rel="external">OpenRA</a> istnieje.
-          <span>Dlaczego więc wciąż nie ma OpenFA?<sup class="hero-footnote"><a href="#openfa-name-note" aria-label="Przeczytaj przypis o innych projektach o nazwie OpenFA">*</a></sup></span>
-        </h1>
-        <p class="hero-answer">Zmieńmy to.</p>
-        <p class="status-line"><span aria-hidden="true"></span> Najnowszy publiczny preview 0.658.6 &middot; Windows, Linux, Apple Silicon + APK na Androida &middot; to nie jest gotowy produkt &middot; 7 października 2026</p>
-        <p class="hero-intro">
-          OpenFA to niezależna rekonstrukcja gry strategicznej <em>Fragile Allegiance</em> z lat 90. Odtwarza zarządzanie koloniami, dyplomację i walkę na współczesnych systemach, zgodnie z udokumentowanym zachowaniem oryginału.
-        </p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#reconstruction">Poznaj OpenFA</a>
-          <a class="button button-secondary" href="devlog/index.html">Czytaj dziennik</a>
-          <a class="button button-secondary" href="https://github.com/ender-dev-pl/openfa-preview/releases" rel="external">Pobierz preview</a>
-        </div>
+    <section class="front" id="top">
+      <div>
+        <h1>OpenFA</h1>
+        <p>OpenFA to niezależna rekonstrukcja <em>Fragile Allegiance</em>. Znów możesz budować kolonie na asteroidach i wysyłać rudę do Federacji.</p>
+        <p>Do gry z klasyczną grafiką potrzebujesz plików oryginału. Możesz też zacząć od razu z modelami 3D.</p>
+        <a class="download" href="https://github.com/ender-dev-pl/openfa-preview/releases/tag/0.5.0-dev" rel="external">Pobierz OpenFA 0.5.0</a>
+        <small>Windows, Linux, macOS i Android</small>
       </div>
-
-      <figure class="hero-visual framed-media">
-        <img src="../assets/images/comparison-surface.png" alt="Powierzchnia asteroidy z oryginalnego Fragile Allegiance po lewej i rekonstrukcja OpenFA po prawej" width="1291" height="511" decoding="async" fetchpriority="high">
-        <figcaption>
-          <strong>Oryginał / OpenFA</strong>
-          Ta sama zapisana kolonia wyrenderowana przez oryginalną grę i rekonstrukcję.
-        </figcaption>
+      <figure>
+        <a href="../assets/images/comparison-surface.png"><img src="../assets/images/comparison-surface.png" alt="Powierzchnia asteroidy z oryginalnego Fragile Allegiance po lewej i rekonstrukcja OpenFA po prawej" width="1291" height="511" decoding="async" fetchpriority="high"></a>
+        <figcaption>Ten sam zapis gry. Po lewej Fragile Allegiance, po prawej OpenFA.</figcaption>
       </figure>
     </section>
 
-    <section class="section inspiration" aria-labelledby="inspiration-title">
-      <div class="section-heading narrow">
-        <p class="eyebrow">Wcześniejsze otwarte rekonstrukcje</p>
-        <h2 id="inspiration-title">Zainspirowani projektami, które ocaliły klasyki</h2>
-        <p>
-          OpenTTD i OpenRA to działające od lat przykłady otwartych projektów strategicznych.
-        </p>
-      </div>
-
-      <div class="inspiration-grid">
-        <article class="inspiration-card">
-          <p class="card-index">01</p>
-          <h3><a href="https://www.openttd.org/about" rel="external">OpenTTD</a></h3>
-          <p>
-            Otwarta reimplementacja Transport Tycoon Deluxe ze wsparciem współczesnych platform.
-          </p>
-        </article>
-        <article class="inspiration-card">
-          <p class="card-index">02</p>
-          <h3><a href="https://www.openra.net/about/" rel="external">OpenRA</a></h3>
-          <p>
-            Przenośny silnik dla kilku klasycznych gier z serii Command & Conquer.
-          </p>
-        </article>
-        <article class="inspiration-card accent-card">
-          <p class="card-index">03</p>
-          <h3>OpenFA</h3>
-          <p>
-            OpenFA stosuje tę samą ogólną ideę do <em>Fragile Allegiance</em>, z osobnym kodem opartym na badaniach oryginału.
-          </p>
-        </article>
-      </div>
-
-      <p class="independence-note">
-        OpenFA jest niezależny od obu projektów. OpenRA wpłynął na część decyzji architektonicznych.
-      </p>
+    <section class="split news" aria-labelledby="devlog-title">
+      <article>
+        <time datetime="2026-12-28">28 grudnia 2026</time>
+        <h2>OpenFA 0.5.0</h2>
+        <p>W menu głównym pojawił się OpenFA Store. Możesz pobrać kilka dodatków naraz, a gra dobierze potrzebne pakiety. W nowym pokazie „Szlak zaopatrzenia” zobaczysz, jak z jednej dostawy selenu powstają dwa myśliwce.</p>
+        <a href="devlog/index.html#preview-050">Co nowego w 0.5.0?</a>
+      </article>
+      <nav class="recent" aria-labelledby="devlog-title">
+        <h2 id="devlog-title">Z dziennika</h2>
+        <a href="devlog/index.html#fragile-allegiance-30">30 lat Fragile Allegiance</a>
+        <a href="devlog/index.html#preview-046">Dowodzenie flotą i automatyzacja kolonii</a>
+        <a href="devlog/index.html#shipyard">Jak statek trafia ze stoczni do hangaru?</a>
+        <a href="devlog/index.html">Wszystkie wpisy</a>
+      </nav>
     </section>
 
-    <section class="section original-game" id="original-game" aria-labelledby="game-title">
-      <div class="section-heading">
-        <p class="eyebrow">Oryginalna gra</p>
-        <h2 id="game-title">Górnictwo było dopiero początkiem</h2>
-        <p>
-          W <em>Fragile Allegiance</em> zarządzasz koloniami TetraCorp w Fragmented Sectors: badasz asteroidy, budujesz osady i wysyłasz rudę do Federacji.
-        </p>
+    <section class="split" id="models" aria-labelledby="models-title">
+      <div>
+        <h2 id="models-title">Modele 3D</h2>
+        <p>Podczas testów w Google Play OpenFA nie uruchamiało się bez plików oryginału. Tak zaczęły się prace nad własną grafiką.</p>
+        <p>Modele powstały w Blenderze z pomocą AI. W katalogu możesz wyszukać budynki poszczególnych ras i pobrać modele w formatach BLEND i GLB.</p>
+        <a href="https://ender-dev-pl.github.io/openfa-assets/index.html#type=buildings">Otwórz katalog modeli 3D</a>
       </div>
-
-      <div class="feature-grid">
-        <article>
-          <span class="feature-number">01</span>
-          <h3>Poszukuj i kolonizuj</h3>
-          <p>Badaj asteroidy i zakładaj działające kolonie.</p>
-        </article>
-        <article>
-          <span class="feature-number">02</span>
-          <h3>Buduj gospodarkę</h3>
-          <p>Bilansuj media, pracowników, magazyny i transport rudy.</p>
-        </article>
-        <article>
-          <span class="feature-number">03</span>
-          <h3>Rozgrywaj rywali</h3>
-          <p>Handluj i negocjuj albo korzystaj ze szpiegostwa i sabotażu.</p>
-        </article>
-        <article>
-          <span class="feature-number">04</span>
-          <h3>Broń swoich zdobyczy</h3>
-          <p>Badaj technologie, buduj floty i broń kolonii.</p>
-        </article>
-      </div>
-
-      <div class="gallery-grid original-gallery">
-        <figure class="framed-media">
-          <img src="../assets/images/original-main-menu.png" alt="Menu główne oryginalnego Fragile Allegiance uruchomionego w DOSBoxie" width="642" height="507" loading="lazy" decoding="async">
-          <figcaption><strong>Oryginalna gra</strong> Menu główne i industrialny interfejs.</figcaption>
-        </figure>
-        <figure class="framed-media">
-          <img src="../assets/images/original-asteroid-view.png" alt="Kolonia na asteroidzie w oryginalnym Fragile Allegiance" width="642" height="507" loading="lazy" decoding="async">
-          <figcaption><strong>Oryginalna gra</strong> Widok powierzchni asteroidy.</figcaption>
-        </figure>
-        <figure class="framed-media">
-          <img src="../assets/images/original-building-placement.png" alt="Siatka rozmieszczania budynków w oryginalnym Fragile Allegiance" width="642" height="507" loading="lazy" decoding="async">
-          <figcaption><strong>Oryginalna gra</strong> Rozmieszczanie budynków i siatka terenu.</figcaption>
-        </figure>
-      </div>
-
-      <div class="split-callout">
-        <div>
-          <p class="eyebrow">Projekt oryginalnej gry</p>
-          <h3>Co wyróżnia Fragile Allegiance</h3>
-        </div>
-        <p>
-          <em>Fragile Allegiance</em> łączy zarządzanie kolonią, ruchome asteroidy, dyplomację, szpiegostwo, badania i walkę.
-        </p>
-      </div>
-
-      <p class="source-link">
-        Oryginalna gra jest nadal dostępna w sprzedaży na
-        <a href="https://www.gog.com/en/game/fragile_allegiance" rel="external">GOG.com</a> oraz <a href="https://store.steampowered.com/app/383100/Fragile_Allegiance/" rel="external">Steam</a>.
-      </p>
+      <a href="https://ender-dev-pl.github.io/openfa-assets/index.html#type=buildings"><img src="../assets/images/3d.png" alt="Katalog modeli budynków Terran" width="1600" height="1280" loading="lazy" decoding="async"></a>
     </section>
 
-    <section class="section reconstruction" id="reconstruction" aria-labelledby="reconstruction-title">
-      <div class="section-heading narrow">
-        <p class="eyebrow">Rekonstrukcja</p>
-        <h2 id="reconstruction-title">Odtwarzanie gry na podstawie oryginalnych materiałów</h2>
-        <p>
-          OpenFA odtwarza zachowanie na podstawie pliku wykonywalnego, zasobów, zapisów gry i obserwacji działania. Sam zrzut ekranu nie jest dowodem.
-        </p>
-      </div>
-
-      <div class="definition-grid">
-        <article class="definition-card">
-          <p class="label">OpenFA to</p>
-          <ul class="signal-list positive-list">
-            <li>Niezależna rekonstrukcja oryginalnej gry</li>
-            <li>Nowa wersja silnika działająca na współczesnych systemach</li>
-            <li>Korzystanie z zasobów z legalnej instalacji oryginału</li>
-            <li>Baza do wiernego odtworzenia gry i dodawania opcjonalnych rozszerzeń</li>
-            <li>Jasne rozróżnienie między tym, co odtworzone, a tym, co wciąż niepewne</li>
-          </ul>
-        </article>
-        <article class="definition-card subdued-card">
-          <p class="label">OpenFA nie jest</p>
-          <ul class="signal-list negative-list">
-            <li>Remakiem wizualnym z wymyślonymi zasadami</li>
-            <li>Redystrybucją oryginalnej gry ani jej zasobów</li>
-            <li>Forkiem OpenTTD ani OpenRA</li>
-            <li>Oficjalnym produktem</li>
-            <li>Gotowym produktem</li>
-          </ul>
-        </article>
-      </div>
-
-      <div class="package-panel" aria-labelledby="package-title">
-        <div class="package-badge" aria-hidden="true">
-          <span>Pakiet zawartości openFA</span>
-          <strong>.ofapkg</strong>
-          <small>modułowy · bez wykonywalnych wtyczek</small>
-        </div>
-        <div class="package-copy">
-          <p class="eyebrow">Pakiety zawartości i rozszerzeń</p>
-          <h3 id="package-title">Jeden format dla zawartości, modów i rozszerzeń</h3>
-          <p>
-            Pakiet <code>.ofapkg</code> może dodawać lub zmieniać elementy gry bez przerabiania samego silnika. W ten sposób OpenFA może zachować wierną wersję oryginału, a jednocześnie pozwalać na opcjonalne rozszerzenia.
-          </p>
-          <div class="package-points">
-            <p><strong>Nowa zawartość</strong><span>Budynki, statki, rakiety, rudy, badania, handel, personel i scenariusze.</span></p>
-            <p><strong>Interfejs i grafika</strong><span>Animacje, elementy HUD, dodatkowe informacje na ekranie, wskaźniki stanu i inne zmiany prezentacji.</span></p>
-            <p><strong>Nowe zasady i funkcje</strong><span>Pakiety mogą korzystać z funkcji przygotowanych przez silnik i łączyć je w nowe elementy rozgrywki.</span></p>
-            <p><strong>Oryginał pozostaje oddzielny</strong><span>Podstawowa wersja zachowuje zawartość i zachowanie Fragile Allegiance, a dodatkowe pomysły można włączać osobno.</span></p>
-          </div>
-          <p class="package-scope">
-            Pakiety obsługują już nie tylko katalog budowy, ale także nowe rakiety, rzadkie typy asteroid, dodatkowe informacje na powierzchni, efekty wizualne i systemy przemysłu. To właśnie nimi będą tworzone mody i opcjonalne rozszerzenia OpenFA.
-          </p>
-        </div>
-      </div>
-
-      <div class="principles-panel" aria-labelledby="principles-title">
-        <p class="eyebrow">Zasady rekonstrukcji</p>
-        <h3 id="principles-title">Jak pilnujemy zgodności z oryginałem</h3>
-        <ol class="principles-list">
-          <li><span>01</span><strong>Sprawdzamy, jak działa oryginał</strong><small>Korzystamy z programu, danych, zapisów gry i nagrań działania oryginału.</small></li>
-          <li><span>02</span><strong>Nie udajemy działania</strong><small>To, co widać na ekranie, wynika z prawdziwego stanu gry, a nie z przygotowanej animacji.</small></li>
-          <li><span>03</span><strong>Porównujemy wygląd</strong><small>Układ, kolory, warstwy i kolejność rysowania są sprawdzane względem oryginału.</small></li>
-          <li><span>04</span><strong>Nie zgadujemy po cichu</strong><small>Jeśli czegoś jeszcze nie udało się ustalić, pozostaje to jasno oznaczone.</small></li>
-        </ol>
-      </div>
-
-      <div class="method-panel" aria-labelledby="method-title">
-        <div class="method-heading">
-          <p class="eyebrow">Jak powstaje projekt</p>
-          <h3 id="method-title">Wykorzystanie AI i automatyzacji</h3>
-          <p>
-            AI pomaga przeszukiwać dekompilat, a testy odtwarzają znane przypadki. Punktem odniesienia pozostają oryginalne dane.
-          </p>
-        </div>
-
-        <div class="method-grid">
-          <article>
-            <p class="method-index">01 / Analiza</p>
-            <h4>Analiza zdekompilowanego kodu z użyciem AI</h4>
-            <p>
-              AI pomaga odnajdywać powiązania w zdekompilowanym programie i dużej liczbie danych. Każdy ważny wniosek musi później potwierdzić oryginalna gra lub test.
-            </p>
-          </article>
-          <article>
-            <p class="method-index">02 / Weryfikacja</p>
-            <h4>Automatyczne testy regresji</h4>
-            <p>
-              Automatyczne testy sprawdzają m.in. zapisy gry, mechaniki, grafikę oraz powtarzalność znanych sytuacji z oryginału.
-            </p>
-          </article>
-          <article>
-            <p class="method-index">03 / Odpowiedzialność</p>
-            <h4>Ręczna ocena nazw i wierności obrazu</h4>
-            <p>
-              Nazwy i ocena wierności są sprawdzane ręcznie. Zmiany wizualne porównujemy w docelowym kliencie.
-            </p>
-          </article>
-        </div>
-      </div>
-
-      <aside class="spare-time-panel" aria-labelledby="spare-time-title">
-        <div>
-          <p class="eyebrow">Projekt osobisty</p>
-          <h3 id="spare-time-title">Projekt rozwijany w wolnym czasie</h3>
-        </div>
-        <div>
-          <p>
-            OpenFA to projekt rozwijany w wolnym czasie, głównie latem.
-          </p>
-          <p>
-            Nie ma harmonogramu wydań. Aktualizacje opisują przetestowane wyniki.
-          </p>
-        </div>
-      </aside>
-    </section>
-
-    <section class="section progress" id="progress" aria-labelledby="progress-title">
-      <div class="section-heading">
-        <p class="eyebrow">Rekonstrukcja w toku</p>
-        <h2 id="progress-title">Aktualny stan rekonstrukcji</h2>
-        <p>
-          Prace są oznaczone jako odtworzone, działające lub aktywne.
-        </p>
-      </div>
-
-      <div class="progress-layout">
-        <div class="progress-list">
-          <article>
-            <p class="progress-state recovered">Odtworzone</p>
-            <h3>Oryginalne formaty i palety</h3>
-            <p>Czytniki kontenerów obrazów, sprite'ów, palet i wideo.</p>
-          </article>
-          <article>
-            <p class="progress-state recovered">Odtworzone</p>
-            <h3>Zapisy świata oryginalnej gry</h3>
-            <p>OpenFA potrafi odczytać świat z oryginalnych zapisów: asteroidy, frakcje, budynki, statki i inne dane rozgrywki.</p>
-          </article>
-          <article>
-            <p class="progress-state running">Działa w OpenFA</p>
-            <h3>Rekonstrukcja powierzchni asteroidy</h3>
-            <p>Teren, kratery, miejsca do budowy i warstwy grafiki są odtwarzane tak jak w oryginale.</p>
-          </article>
-          <article>
-            <p class="progress-state running">Działa w OpenFA</p>
-            <h3>Mapa strategiczna i oryginalny interfejs</h3>
-            <p>Mapa zachowuje skalę i wygląd oryginału, pokazuje sensory, właścicieli i obiekty oraz działa normalnie pod myszą.</p>
-          </article>
-          <article>
-            <p class="progress-state running">Działa w OpenFA</p>
-            <h3>Systemy rozgrywki i tutoriale</h3>
-            <p>Działają już m.in. budowa kolonii, produkcja statków, rakiety, Asteroid Engines oraz mechaniki potrzebne do przejścia tutoriali 1&ndash;6.</p>
-          </article>
-          <article>
-            <p class="progress-state running">Działa w OpenFA</p>
-            <h3>Mody i rozszerzenia <code>.ofapkg</code></h3>
-            <p>Pakiety <code>.ofapkg</code> mogą dodawać zawartość, nowe funkcje i elementy interfejsu bez zmieniania podstawowej wersji gry.</p>
-          </article>
-          <article>
-            <p class="progress-state active">Aktywne prace</p>
-            <h3>Pozostałe systemy oryginału i multiplayer</h3>
-            <p>Wiemy już, w jaki sposób oryginalna gra synchronizowała rozgrywkę wieloosobową. Sam multiplayer w OpenFA nie jest jednak jeszcze gotowy do gry.</p>
-          </article>
-        </div>
-
-        <figure class="framed-media progress-figure">
-          <img src="../assets/images/comparison-map.png" alt="Mapa strategiczna z oryginalnego Fragile Allegiance po lewej i rekonstrukcja OpenFA po prawej" width="1283" height="509" loading="lazy" decoding="async">
-          <figcaption>
-            <strong>Oryginał / OpenFA</strong>
-            Porównanie mapy strategicznej dla tego samego sektora i odtworzonej geometrii widoku.
-          </figcaption>
-        </figure>
-      </div>
-
-      <div class="comparison-heading">
-        <p class="eyebrow">Porównania referencyjne</p>
-        <h3>Kadry z oryginału i OpenFA</h3>
-        <p>
-          Oryginał po lewej, OpenFA po prawej. Wybierz obraz, aby zobaczyć pełną rozdzielczość.
-        </p>
-      </div>
-
+    <section id="progress" aria-labelledby="progress-title">
+      <h2 id="progress-title">Co już działa w OpenFA?</h2>
+      <p>Możesz wczytać zapis z oryginalnej gry, zarządzać kolonią, budować statki, wystrzeliwać rakiety i sterować asteroidami. Działają też samouczki 1–6. Tryb wieloosobowy jest wciąż w planach.</p>
+      <p>Na każdym porównaniu po lewej jest oryginał, po prawej OpenFA. Kliknij obraz, żeby zobaczyć szczegóły.</p>
       <div class="comparison-gallery">
         <figure class="framed-media">
           <a href="../assets/images/comparison-surface.png" aria-label="Otwórz porównanie powierzchni asteroidy w pełnej rozdzielczości">
@@ -389,96 +118,65 @@
           <figcaption><strong>Katalog budowy</strong> Oryginalne zasoby, stan wyboru, opisy i nawigacja.</figcaption>
         </figure>
       </div>
-
-      <div class="evidence-strip" aria-label="Źródła wykorzystywane w rekonstrukcji">
-        <p>Analiza pliku wykonywalnego</p>
-        <p>Oryginalne zasoby</p>
-        <p>Zapisy gry</p>
-        <p>Obserwacja działającego programu</p>
-      </div>
     </section>
 
-    <section class="section android-preview" id="android" aria-labelledby="android-title">
-      <div class="section-heading narrow">
-        <p class="eyebrow">Preview na Androida</p>
+    <section class="split" id="android" aria-labelledby="android-title">
+      <div>
         <h2 id="android-title">OpenFA na Androidzie</h2>
-        <p>Preview 0.658.6 zawiera działający APK na Androida obok buildów na komputery. Tak wygląda kolonia na asteroidzie uruchomiona na urządzeniu z Androidem.</p>
-        <a class="text-link" href="https://github.com/ender-dev-pl/openfa-preview/releases/tag/0.658.6-dev" rel="external">Pobierz preview na Androida <span aria-hidden="true">&rarr;</span></a>
+        <p>Podpisany APK 0.5.0 na urządzenia ARM64 i x86-64 zawiera komplet zasobów. Mniejsza wersja z wewnętrznych testów Google Play pobiera OpenFA3D przy pierwszym użyciu.</p>
+        <a href="https://github.com/ender-dev-pl/openfa-preview/releases/download/0.5.0-dev/openFA-0.5.0-android-performance-1035.apk" rel="external">Pobierz APK 0.5.0</a>
       </div>
-      <figure class="framed-media">
-        <a href="../assets/images/android-preview-0.658.6.jpg" aria-label="Otwórz zrzut OpenFA na Androidzie w pełnej rozdzielczości"><img src="../assets/images/android-preview-0.658.6.jpg" alt="Kolonia na asteroidzie w OpenFA uruchomionym na Androidzie, z klasycznym interfejsem gry i widocznymi przyciskami systemowymi" width="1280" height="575" loading="lazy" decoding="async"></a>
-        <figcaption><strong>Preview 0.658.6 na Androidzie</strong> Widok kolonii na urządzeniu z Androidem.</figcaption>
+      <figure>
+        <a href="../assets/images/android-preview-0.658.6.jpg"><img src="../assets/images/android-preview-0.658.6.jpg" alt="Kolonia na asteroidzie w OpenFA uruchomionym na Androidzie, z klasycznym interfejsem gry i widocznymi przyciskami systemowymi" width="1280" height="575" loading="lazy" decoding="async"></a>
+        <figcaption>Widok kolonii w wersji 0.658.6 na Androidzie.</figcaption>
       </figure>
     </section>
 
-    <section class="section devlog-preview" aria-labelledby="devlog-title">
-      <div class="section-heading with-action">
-        <div>
-          <p class="eyebrow">Dziennik prac</p>
-          <h2 id="devlog-title">Czego dotąd się dowiedzieliśmy</h2>
-          <p class="devlog-origin-note">Wpisy opisują potwierdzone etapy, nie pojedyncze zmiany.</p>
-        </div>
-        <a class="text-link" href="devlog/index.html">Zobacz cały dziennik <span aria-hidden="true">&rarr;</span></a>
+    <section id="original-game" aria-labelledby="game-title">
+      <h2 id="game-title">Fragile Allegiance</h2>
+      <p>W grze Gremlin Interactive z 1996 roku zarządzasz koloniami TetraCorp w Fragmented Sectors. Badasz asteroidy, wydobywasz rudę i handlujesz z sąsiadami. Gdy dyplomacja zawodzi, zostają szpiegostwo, sabotaż i floty bojowe.</p>
+      <div class="original-gallery">
+        <figure>
+          <a href="../assets/images/original-main-menu.png"><img src="../assets/images/original-main-menu.png" alt="Menu główne oryginalnego Fragile Allegiance uruchomionego w DOSBoxie" width="642" height="507" loading="lazy" decoding="async"></a>
+          <figcaption>Menu główne oryginalnej gry.</figcaption>
+        </figure>
+        <figure>
+          <a href="../assets/images/original-asteroid-view.png"><img src="../assets/images/original-asteroid-view.png" alt="Kolonia na asteroidzie w oryginalnym Fragile Allegiance" width="642" height="507" loading="lazy" decoding="async"></a>
+          <figcaption>Kolonia w oryginalnym Fragile Allegiance.</figcaption>
+        </figure>
+        <figure>
+          <a href="../assets/images/original-building-placement.png"><img src="../assets/images/original-building-placement.png" alt="Siatka rozmieszczania budynków w oryginalnym Fragile Allegiance" width="642" height="507" loading="lazy" decoding="async"></a>
+          <figcaption>Siatka budowy w oryginale.</figcaption>
+        </figure>
       </div>
+      <p>Oryginalną grę znajdziesz na <a href="https://www.gog.com/en/game/fragile_allegiance" rel="external">GOG.com</a> i <a href="https://store.steampowered.com/app/383100/Fragile_Allegiance/" rel="external">Steam</a>.</p>
+    </section>
 
-      <div class="devlog-grid">
-        <article class="devlog-card">
-          <p class="devlog-date"><time datetime="2026-10-07">7 października 2026</time></p>
-          <h3><a href="devlog/index.html#preview-0658">Nawigacja, panele i Android</a></h3>
-          <p>Preview 0.658.6 dodaje szybkie menu, minimapę, odłączane panele i działający APK na Androida.</p>
-          <a class="card-link" href="devlog/index.html#preview-0658">Czytaj wpis <span aria-hidden="true">&rarr;</span></a>
-        </article>
-        <article class="devlog-card">
-          <p class="devlog-date"><time datetime="2026-09-23">23 września 2026</time></p>
-          <h3><a href="devlog/index.html#preview-0597">Szerszy widok gry</a></h3>
-          <p>Preview 0.597.22 powiększa widok asteroidy poza 640&times;480, zachowując ostrość klasycznego interfejsu.</p>
-          <a class="card-link" href="devlog/index.html#preview-0597">Czytaj wpis <span aria-hidden="true">&rarr;</span></a>
-        </article>
-        <article class="devlog-card">
-          <p class="devlog-date"><time datetime="2026-09-15">15 września 2026</time></p>
-          <h3><a href="devlog/index.html#preview-0525">Poprawki społeczności i macOS</a></h3>
-          <p>Zgłoszenia kolejnych graczy pomogły wychwycić przeoczone błędy; 0.525.2 dodaje też build dla Apple Silicon.</p>
-          <a class="card-link" href="devlog/index.html#preview-0525">Czytaj wpis <span aria-hidden="true">&rarr;</span></a>
-        </article>
+    <section class="split" id="reconstruction" aria-labelledby="reconstruction-title">
+      <div>
+        <h2 id="reconstruction-title">Jak powstaje OpenFA</h2>
+        <p id="inspiration-title">Skoro powstały <a href="https://www.openttd.org/" rel="external">OpenTTD</a> i <a href="https://www.openra.net/" rel="external">OpenRA</a>, to dlaczego wciąż nie ma OpenFA? Oba projekty były inspiracją przy pracach nad <em>Fragile Allegiance</em>.</p>
+        <p id="method-title">Pierwszy <a href="devlog/index.html#origin">dekoder grafiki</a> odczytywał obrazy z intra. Dziś testy wczytują oryginalne zapisy i odtwarzają kolejne kroki samouczków. Na ekranie porównujemy układ interfejsu, kolory i kolejność rysowania warstw.</p>
+        <p id="spare-time-title">OpenFA powstaje w wolnym czasie, bez stałego harmonogramu wydań.</p>
+      </div>
+      <div>
+        <h2 id="package-title">Pakiety i mody</h2>
+        <p>Pakiety <code>.ofapkg</code> dodają m.in. statki, rakiety, scenariusze i elementy interfejsu. Możesz je włączać osobno w menu <strong>Pakiety</strong>.</p>
+        <p>W <strong>OpenFA Store</strong> sprawdzisz dostępne aktualizacje. Jeśli instalujesz pliki ręcznie, zajrzyj do <a href="extensions/index.html#installation">instrukcji instalacji</a>.</p>
+        <a href="extensions/index.html">Przeglądaj katalog rozszerzeń</a>
       </div>
     </section>
 
-    <section class="section model-studies" id="models" aria-labelledby="models-title">
-      <div class="section-heading narrow">
-        <p class="eyebrow">Studia modeli 3D</p>
-        <h2 id="models-title">Budynki z nowej perspektywy</h2>
-        <p>Impulsem do powstania tych modeli było odrzucenie OpenFA przez Google w Play Store z powodu &bdquo;niestabilności&rdquo;. Pełna zależność od danych Fragile Allegiance i brak własnych assetów uniemożliwiały uruchomienie gry na etapie testów przed publikacją. Z pomocą AI powstały więc inspirowane oryginałem assety 3D, które w przyszłości będzie można wykorzystać jako alternatywny zestaw grafik.</p>
-      </div>
-      <div class="model-gallery-grid">
-        <article class="model-gallery-card">
-          <a href="https://ender-dev-pl.github.io/openfa-assets/index.html#type=buildings"><img src="https://raw.githubusercontent.com/ender-dev-pl/openfa-assets/main/gallery/media/docs/assets/bootstrap-3d/full-catalogue/review-terran-00.jpg" alt="Przegląd modeli budynków Terran z pełnego katalogu" loading="lazy" decoding="async"></a>
-          <h3>Pełny katalog</h3>
-          <p>Siedem ras, wyszukiwanie, filtr kultury, trzy widoki oraz podglądy obrotu wybranych konstrukcji. Modele do pobrania w formatach Blend i GLB.</p>
-          <a class="button button-secondary" href="https://ender-dev-pl.github.io/openfa-assets/index.html#type=buildings">Otwórz pełny katalog</a>
-        </article>
-        <article class="model-gallery-card">
-          <a href="https://ender-dev-pl.github.io/openfa-assets/index.html#race=terran&type=buildings"><img src="https://raw.githubusercontent.com/ender-dev-pl/openfa-assets/main/gallery/media/docs/assets/bootstrap-3d/terran-refined/review-terran-00.jpg" alt="Dopracowane modele budynków Terran" loading="lazy" decoding="async"></a>
-          <h3>Dopracowane modele Terran</h3>
-          <p>Porównanie wcześniejszych studiów z bardziej szczegółowymi modelami: panele poszycia, instalacje, mechanizmy i materiały PBR.</p>
-          <a class="button button-secondary" href="https://ender-dev-pl.github.io/openfa-assets/index.html#race=terran&type=buildings">Porównaj modele Terran</a>
-        </article>
-      </div>
-    </section>
-
-    <section class="section faq" id="faq" aria-labelledby="faq-title">
-      <div class="section-heading narrow">
-        <p class="eyebrow">Pytania z sektora</p>
-        <h2 id="faq-title">Najczęściej zadawane pytania</h2>
-      </div>
-
+    <section id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Najczęściej zadawane pytania</h2>
       <div class="faq-list">
         <details>
           <summary>Czy mogę już zagrać w OpenFA?</summary>
-          <p>Tak, ale na razie jako publiczna wersja preview. To nie jest gotowy produkt i część systemów może być niekompletna. Wymagana jest lokalna instalacja oryginalnego <em>Fragile Allegiance</em>. Aktualne buildy są dostępne w <a href="https://github.com/ender-dev-pl/openfa-preview/releases" rel="external">repozytorium wydań preview</a>.</p>
+          <p>Tak. <a href="https://github.com/ender-dev-pl/openfa-preview/releases/tag/0.5.0-dev" rel="external">Pobierz publiczne preview 0.5.0</a>, wybierz paczkę dla swojego systemu i rozpakuj ją do nowego katalogu. Na Androidzie zainstaluj podpisany APK. To wersja w trakcie rozwoju.</p>
         </details>
         <details>
           <summary>Czy potrzebuję oryginalnej gry?</summary>
-          <p>Tak. OpenFA importuje wymagane dane z legalnej instalacji <em>Fragile Allegiance</em>. Nie pobiera ani nie redystrybuuje zasobów oryginalnej gry.</p>
+          <p>OpenFA3D zawiera własne modele i może uruchomić się bez importowania oryginalnych plików. Tryb Classic oraz oryginalne dźwięki i muzyka wymagają plików z własnej instalacji <em>Fragile Allegiance</em>.</p>
         </details>
         <details>
           <summary>Czy OpenFA to remake lub port kodu źródłowego?</summary>
@@ -486,23 +184,23 @@
         </details>
         <details>
           <summary>Na jakich systemach działa preview?</summary>
-          <p>Publiczne buildy preview są dostępne dla Windows, Linuxa, macOS na Apple Silicon oraz Androida jako APK. To buildy deweloperskie, a nie wspierane wydania końcowe.</p>
+          <p>Preview 0.5.0 jest dostępne dla Windows x64, Linux x64, macOS na Apple Silicon oraz Androida (ARM64 i x86-64). <span class="notice">Paczka macOS jest niepodpisana i nienotaryzowana.</span></p>
         </details>
         <details>
           <summary>Jak wierna będzie rekonstrukcja?</summary>
           <p>Celem jest zgodność obrazu i zachowania. Rozszerzenia pozostają w osobnych pakietach.</p>
         </details>
         <details>
-          <summary>Czy OpenFA będzie obsługiwać mody?</summary>
-          <p>Tak. Pakiety <code>.ofapkg</code> mogą dodawać m.in. budynki, statki, rakiety, scenariusze, zmiany interfejsu i nowe funkcje obsługiwane przez silnik. Podstawowa wersja Fragile Allegiance może przy tym pozostać niezmieniona.</p>
+          <summary>Jak działają mody?</summary>
+          <p>Pakiety <code>.ofapkg</code> mogą dodawać m.in. budynki, statki, rakiety, scenariusze, zmiany interfejsu i nowe funkcje obsługiwane przez silnik. Podstawowa wersja Fragile Allegiance może przy tym pozostać niezmieniona.</p>
         </details>
         <details>
           <summary>Czy OpenFA jest rozwijany z użyciem AI?</summary>
-          <p>Tak. AI pomaga analizować zdekompilowany kod i łączyć dane. Ustalenia nadal wymagają oryginalnych źródeł lub powtarzalnych testów.</p>
+          <p>Tak. AI pomaga analizować zdekompilowany kod i łączyć dane.</p>
         </details>
         <details>
           <summary>Dlaczego rozwój przebiega seriami?</summary>
-          <p>To projekt rozwijany w wolnym czasie, głównie latem. Nie ma harmonogramu wydań.</p>
+          <p>OpenFA powstaje w wolnym czasie, głównie latem, w weekendy i święta. Nie ma stałego harmonogramu wydań.</p>
         </details>
         <details>
           <summary>Kiedy zostanie opublikowany kod źródłowy?</summary>
@@ -511,12 +209,6 @@
       </div>
     </section>
 
-    <section class="closing-section">
-      <p class="eyebrow">Dziennik prac</p>
-      <h2>Przeczytaj notatki z rekonstrukcji</h2>
-      <p>Dziennik pokazuje najważniejsze etapy prac, odkrycia dotyczące oryginalnej gry i nowe rzeczy, które można już zobaczyć lub przetestować.</p>
-      <a class="button button-primary" href="devlog/index.html">Przejdź do dziennika</a>
-    </section>
   </main>
 
   <footer class="site-footer">
@@ -535,7 +227,7 @@
       <a href="devlog/index.html">Dziennik</a>
       <a href="privacy/index.html">Polityka prywatności</a>
     </div>
-    <p class="name-footnote" id="openfa-name-note"><span aria-hidden="true">*</span> To nie do końca prawda: istnieją już projekty o nazwie OpenFA, ale dotyczą <a href="https://openfa.org/" rel="external">Jane&rsquo;s Fighters Anthology</a> oraz <a href="https://github.com/Mayo1970/OpenFA" rel="external">Kinder &amp; Ferrero Fresh Adventures</a>, a nie <em>Fragile Allegiance</em>.</p>
+    <p class="name-footnote" id="openfa-name-note">Nazwa OpenFA pojawia się też w projektach poświęconych <a href="https://openfa.org/" rel="external">Jane&rsquo;s Fighters Anthology</a> oraz <a href="https://github.com/Mayo1970/OpenFA" rel="external">Kinder &amp; Ferrero Fresh Adventures</a>.</p>
     <p class="legal">
       OpenFA jest nieoficjalnym, niezależnym projektem i nie jest powiązany ani wspierany przez pierwotnych twórców, wydawców lub obecnych właścicieli praw do <em>Fragile Allegiance</em>. Wszystkie znaki towarowe, nazwy i materiały z oryginalnej gry należą do odpowiednich właścicieli. Zrzuty ekranu z oryginalnej gry są prezentowane w celach identyfikacyjnych, badawczych i porównawczych.
     </p>

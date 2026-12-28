@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d1013">
+  <meta name="description" content="Przeglądaj rozszerzenia OpenFA, sprawdź wymagane pakiety i pobierz pliki .ofapkg.">
+  <link rel="canonical" href="https://ender-dev-pl.github.io/openfa-docs/pl/extensions/">
+  <link rel="alternate" hreflang="en" href="https://ender-dev-pl.github.io/openfa-docs/extensions/">
+  <link rel="alternate" hreflang="pl" href="https://ender-dev-pl.github.io/openfa-docs/pl/extensions/">
+  <link rel="alternate" hreflang="x-default" href="https://ender-dev-pl.github.io/openfa-docs/extensions/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OpenFA">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta property="og:title" content="Rozszerzenia | OpenFA">
+  <meta property="og:description" content="Przeglądaj rozszerzenia OpenFA, sprawdź wymagane pakiety i pobierz pliki .ofapkg.">
+  <meta property="og:url" content="https://ender-dev-pl.github.io/openfa-docs/pl/extensions/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Rozszerzenia | OpenFA">
+  <meta name="twitter:description" content="Przeglądaj rozszerzenia OpenFA, sprawdź wymagane pakiety i pobierz pliki .ofapkg.">
+  <meta property="og:image" content="https://ender-dev-pl.github.io/openfa-docs/assets/images/devlog-interceptor-missile.png">
+  <title>Rozszerzenia | OpenFA</title>
+  <link rel="icon" type="image/png" href="../../favicon.png">
+  <link rel="apple-touch-icon" href="../../favicon.png">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Przejdź do treści</a>
+
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="Strona główna OpenFA">
+      <img class="brand-mark" src="../../favicon.png" alt="" width="864" height="864" decoding="async">
+      <span>OpenFA</span>
+    </a>
+    <nav class="site-nav" aria-label="Główna nawigacja">
+      <a href="../devlog/index.html">Dziennik</a>
+      <a href="index.html" aria-current="page">Rozszerzenia</a>
+      <a href="../index.html#models">Modele 3D</a>
+      <a href="../index.html#faq">FAQ</a>
+      <a class="language-switch" href="../../extensions/index.html" hreflang="en" lang="en" aria-label="Przejdź do wersji angielskiej">EN</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <h1 class="journal-title">Rozszerzenia</h1>
+    <div class="journal-layout catalog">
+      <nav class="journal-nav" aria-label="Kategorie rozszerzeń">
+        <label for="package-search">Szukaj w katalogu</label>
+        <input type="search" id="package-search" placeholder="Nazwa lub opis" autocomplete="off" disabled>
+        <div id="categories"></div>
+        <select id="category-select" aria-label="Kategoria" disabled></select>
+        <a href="#installation">Instalacja</a>
+        <small id="source" role="status"></small>
+      </nav>
+
+      <div>
+        <p class="catalog-intro">Od wersji 0.5.0 dodatki pobierzesz w <strong>OpenFA Store</strong> w menu głównym gry. Tutaj możesz obejrzeć zrzuty, sprawdzić wymagania i pobrać pojedyncze pliki.</p>
+        <p id="results" role="status" hidden></p>
+        <div id="listings">
+          <noscript>Włącz JavaScript, aby przeglądać pakiety z OpenFA Store.</noscript>
+        </div>
+
+        <section id="installation">
+          <h2>Instalacja dodatków</h2>
+          <ol>
+            <li>W menu głównym otwórz <strong>OpenFA Store</strong>. W zakładce <strong>Zainstalowane</strong> sprawdź, które pakiety masz już w grze.</li>
+            <li>W zakładce <strong>Dostępne</strong> zaznacz dodatki i wybierz <strong>Pobierz zaznaczone</strong>. Gra pobierze też wymagane pakiety.</li>
+            <li>Wróć do zakładki <strong>Zainstalowane</strong>, włącz wybrane dodatki i zatwierdź zmiany.</li>
+          </ol>
+          <h3>Ręczna instalacja na komputerze</h3>
+          <p>Zamknij grę. Pobierz dodatek i brakujące pakiety z listy wymagań. Skopiuj pliki <code>.ofapkg</code> bez rozpakowywania do folderu z grą, obok <code>standard.ofapkg</code>. Na macOS znajdziesz go w <code>OpenFA.app/Contents/MacOS</code>. Uruchom grę i włącz dodatki na liście zainstalowanych pakietów.</p>
+          <p>Katalog pochodzi z kanału aktualizacji OpenFA Store. Wersje pakietów mogą różnić się od tych w Twoim wydaniu gry.</p>
+          <a href="https://github.com/ender-dev-pl/openfa-updates/releases">Wydania OpenFA Store</a>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <dialog id="package-details" aria-labelledby="package-title">
+    <header>
+      <div>
+        <small></small>
+        <h2 id="package-title"></h2>
+      </div>
+      <a href="../../extensions/index.html" hreflang="en" lang="en" aria-label="Przejdź do wersji angielskiej">EN</a>
+      <button type="button" aria-label="Zamknij" autofocus>×</button>
+    </header>
+    <div class="package-body"></div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div>
+      <a class="brand footer-brand" href="../index.html"><img class="brand-mark" src="../../favicon.png" alt="" width="864" height="864" loading="lazy" decoding="async"><span>OpenFA</span></a>
+      <p>Niezależny projekt rekonstrukcji.</p>
+      <p class="creator-credit">openFA by <span class="creator-ender">Ender</span><span class="creator-dev">DEV</span></p>
+    </div>
+    <div class="footer-links">
+      <a href="../index.html">Opis projektu</a>
+      <a href="https://github.com/ender-dev-pl/openfa-preview/releases" rel="external">Wydania preview</a>
+      <a href="https://www.youtube.com/@enderdevpl" rel="external">Filmy OpenFA na YouTube</a>
+      <a href="https://discord.gg/fzKvrmxVf" rel="external">Dołącz do Discorda OpenFA</a>
+      <a href="../privacy/index.html">Polityka prywatności</a>
+      <a href="https://www.gog.com/en/game/fragile_allegiance" rel="external">Pobierz oryginalną grę z GOG</a>
+      <a href="https://store.steampowered.com/app/383100/Fragile_Allegiance/" rel="external">lub Steam</a>
+    </div>
+    <p class="legal">
+      OpenFA jest nieoficjalnym, niezależnym projektem i nie jest powiązany ani wspierany przez pierwotnych twórców, wydawców lub obecnych właścicieli praw do <em>Fragile Allegiance</em>. Wszystkie znaki towarowe, nazwy i materiały z oryginalnej gry należą do odpowiednich właścicieli. Zrzuty ekranu i zdekodowane artefakty wizualne z oryginalnej gry są prezentowane w celach identyfikacyjnych, badawczych i porównawczych.
+    </p>
+  </footer>
+  <script src="../../assets/catalog-snapshot.js" defer></script>
+  <script src="../../assets/package-details.js" defer></script>
+  <script src="../../assets/extensions.js" defer></script>
+</body>
+</html>
