@@ -23,7 +23,7 @@ const polish = new Map([
   ['Generate six rare asteroid types with unusual ore deposits, radiation or drift.', 'Dodaj sześć rzadkich typów asteroid o nietypowych złożach rud, promieniowaniu lub trajektorii lotu.'],
   ['Hire the Old Smuggler to get discounts on selected goods from visiting traders.', 'Zatrudnij starego przemytnika, żeby kupować wybrane towary taniej u odwiedzających kolonię handlarzy.'],
   ['Includes the base game rules, menus and English text.', 'Zawiera podstawowe zasady gry, menu i teksty w języku angielskim.'],
-  ['Show building and ship condition bars, power status and screen protection.', 'Wyświetlaj paski stanu budynków i statków, informacje o zasilaniu i ochronie pól.'],
+  ['Show building and ship condition bars, power status and screen protection.', 'Wyświetlaj paski stanu budynków i statków, informacje o zasilaniu oraz zasięg ekranu ochronnego.'],
   ['Add planning tools to the strategic map.', 'Dodaj narzędzia planowania na mapie strategicznej.'],
   ['Display planning overlays on the asteroid surface.', 'Wyświetlaj warstwy ułatwiające planowanie zabudowy na powierzchni asteroidy.'],
   ['Add visual effects to asteroid surfaces.', 'Włącz dodatkowe efekty graficzne na powierzchni asteroid.'],

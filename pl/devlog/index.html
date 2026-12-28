@@ -18,13 +18,13 @@
   <meta property="og:image" content="https://ender-dev-pl.github.io/openfa-docs/assets/images/devlog-asteroid-engines.png">
   <meta property="og:image:width" content="640">
   <meta property="og:image:height" content="480">
-  <meta property="og:image:alt" content="Odtworzony ekran sterowania Asteroid Engines działający w OpenFA">
+  <meta property="og:image:alt" content="Panel sterowania silnikami asteroidy w OpenFA">
   <meta property="og:url" content="https://ender-dev-pl.github.io/openfa-docs/pl/devlog/">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Dziennik prac | OpenFA">
   <meta name="twitter:description" content="Wpisy o rekonstrukcji Fragile Allegiance i rozwoju OpenFA.">
   <meta name="twitter:image" content="https://ender-dev-pl.github.io/openfa-docs/assets/images/devlog-asteroid-engines.png">
-  <meta name="twitter:image:alt" content="Odtworzony ekran sterowania Asteroid Engines działający w OpenFA">
+  <meta name="twitter:image:alt" content="Panel sterowania silnikami asteroidy w OpenFA">
   <title>Dziennik prac | OpenFA</title>
   <link rel="icon" type="image/png" href="../../favicon.png">
   <link rel="apple-touch-icon" href="../../favicon.png">
@@ -76,9 +76,9 @@
           <details>
             <summary>Wrzesień 2026</summary>
             <a href="#preview-0597">Szerszy widok gry</a>
-            <a href="#preview-0525">Poprawki społeczności i macOS</a>
-            <a href="#asteroid-engines">Odtworzone Asteroid Engines</a>
-            <a href="#first-community-feedback">Pierwsza pętla feedbacku społeczności</a>
+            <a href="#preview-0525">Zgłoszenia graczy i macOS</a>
+            <a href="#asteroid-engines">Sterowanie silnikami asteroidy</a>
+            <a href="#first-community-feedback">Pierwsze zgłoszenia graczy</a>
             <a href="#huge-maps">Ogromne mapy</a>
             <a href="#ofapkg-missiles">Pakiety rozszerzają rozgrywkę</a>
             <a href="#surface-information-layers">Warstwy informacji na powierzchni</a>
@@ -157,7 +157,7 @@
 
           <ul>
             <li><strong>Floty i AI.</strong> Panel flot pokazuje wszystkie własne floty. Kliknięcie floty na mapie strategicznej otwiera jej panel także wtedy, gdy stacjonuje przy wrogiej asteroidzie. W grze jednoosobowej AI znów zakłada kolonie, które zaczynają działać po ukończeniu CPU.</li>
-            <li><strong>Produkcja statków.</strong> Stocznia naziemna i dok orbitalny obsługują zamówienia cykliczne oraz automatyczny start ukończonych jednostek. W trybie cyklicznym pierwszy slot pokazuje bieżącą budowę, a drugi pozwala zmienić projekt powtarzalny. Zastąpienie zleceń oczekujących wymaga potwierdzenia.</li>
+            <li><strong>Produkcja statków.</strong> Stocznia naziemna i dok orbitalny obsługują zamówienia cykliczne oraz automatyczny start ukończonych jednostek. W pierwszym polu widać aktualnie budowany statek, a w drugim można zmienić projekt kolejnych jednostek w serii. Zastąpienie zleceń oczekujących wymaga potwierdzenia.</li>
             <li><strong>Transport rud.</strong> Cel automatycznego transportu wybierasz na mapie. Dla każdej rudy możesz ustawić suwakiem minimalny zapas, jaki ma zostać w kolonii, albo wyłączyć rezerwę.</li>
             <li><strong>Księgowi.</strong> Opcjonalny pakiet pozwala przydzielić księgowym budżety, dozwolone źródła i limity przelewów. Przy budowie księgowy uwzględnia pozostały koszt projektu. Zatrudnionych księgowych widać w panelu personelu.</li>
           </ul>
@@ -327,18 +327,18 @@
         <article class="journal-entry" id="preview-0525">
           <header>
             <p class="devlog-date"><time datetime="2026-09-15">15 września 2026</time> (Preview 0.525.2)</p>
-            <h2>Poprawki społeczności i build na macOS</h2>
+            <h2>Poprawki po zgłoszeniach graczy i wersja na macOS</h2>
             <p>Wraz z rosnącą liczbą graczy ich zgłoszenia pomagały wychwytywać błędy przeoczone w poprzednich wydaniach. Preview 0.525.2 dodało też samodzielną paczkę macOS ARM64.</p>
           </header>
 
           <p>Wybrane poprawki:</p>
           <ul class="release-fix-list">
-            <li>Ścieżka budowy Space Dock.</li>
-            <li>Czasy budowy uzgodnione z oryginałem.</li>
+            <li>Budowa doku kosmicznego.</li>
+            <li>Dostosowanie czasu budowy do oryginału.</li>
             <li>Podgląd asteroidy po umieszczeniu własnego statku na orbicie.</li>
             <li>Nawigacja dwuklikiem na mapie strategicznej.</li>
             <li>Obliczanie kosztów produkcji statków.</li>
-            <li>Wybór celu w Missile Control.</li>
+            <li>Wybór celu na ekranie sterowania rakietami.</li>
           </ul>
 
           <p><a href="https://github.com/ender-dev-pl/openfa-preview/releases/tag/old-0.525.2-dev" rel="external">Opis wydania i pobieranie (Preview 0.525.2)</a>.</p>
@@ -347,40 +347,40 @@
         <article class="journal-entry" id="asteroid-engines">
           <header>
             <p class="devlog-date"><time datetime="2026-09-13">13 września 2026</time> (Preview 0.495, Rekonstrukcja oryginału)</p>
-            <h2>Odtworzone Asteroid Engines</h2>
+            <h2>Sterowanie silnikami asteroidy</h2>
             <p>
-              Preview 0.495 przywraca działające sterowanie Asteroid Engines i pozwala naprawdę zmieniać ruch asteroidy.
+              W wersji 0.495 można już zmienić kurs asteroidy i ustawić moc silników.
             </p>
           </header>
 
           <p>
-            Gracz może zmieniać kierunek asteroidy i moc silników z odtworzonego panelu, a mapa pokazuje wybraną asteroidę i jej wektor ruchu względem pobliskich obiektów.
+            Na mapie w panelu sterowania widać pobliskie asteroidy. Strzałki pokazują, w którą stronę porusza się wybrana asteroida.
           </p>
           <p>
-            Przy okazji poprawiono także tempo poruszania się statków, flot i rakiet tak, aby odpowiadało oryginalnej grze. Ekran nie jest więc tylko odtworzonym interfejsem — jego przyciski faktycznie wpływają na świat gry.
+            Przy okazji poprawiono także tempo poruszania się statków, flot i rakiet tak, aby odpowiadało oryginalnej grze.
           </p>
 
           <div class="entry-gallery">
             <figure class="framed-media">
-              <a href="../../assets/images/devlog-asteroid-engines.png" aria-label="Otwórz ekran Asteroid Engines w pełnej rozdzielczości"><img src="../../assets/images/devlog-asteroid-engines.png" alt="Ekran Asteroid Engines w OpenFA pokazujący pobliskie asteroidy i wektor ruchu wybranego obiektu" width="640" height="480" loading="lazy" decoding="async"></a>
-              <figcaption><strong>Asteroid Engines</strong> Sterowanie kierunkiem i mocą jest połączone z odtworzonym stanem ruchu strategicznego.</figcaption>
+              <a href="../../assets/images/devlog-asteroid-engines.png" aria-label="Otwórz panel sterowania silnikami asteroidy w pełnej rozdzielczości"><img src="../../assets/images/devlog-asteroid-engines.png" alt="Panel sterowania silnikami asteroidy z mapą i strzałkami wskazującymi kierunek lotu" width="640" height="480" loading="lazy" decoding="async"></a>
+              <figcaption><strong>Silniki asteroidy</strong> Przyciskami pod mapą zmieniasz kurs i moc silników.</figcaption>
             </figure>
           </div>
 
-          <p>Asteroid Engines, komendy ruchu strategicznego i zlokalizowany ekran sterowania trafiają do preview z 13 września.</p>
+          <p>Do wydania z 13 września trafiło też tłumaczenie panelu sterowania.</p>
         </article>
 
         <article class="journal-entry" id="first-community-feedback">
           <header>
             <p class="devlog-date"><time datetime="2026-09-11">11</time>&ndash;<time datetime="2026-09-13">13 września 2026</time> (Społeczność)</p>
-            <h2>Pierwsze poprawki wynikające z feedbacku społeczności</h2>
+            <h2>Pierwsze poprawki po zgłoszeniach graczy</h2>
             <p>
-              Preview 0.478 uruchomił pierwszą rzeczywistą rundę zewnętrznych testów OpenFA.
+              Wraz z wydaniem 0.478 zaczęły się pierwsze zewnętrzne testy OpenFA.
             </p>
           </header>
 
           <p>
-            Gracze testujący build z 10 września zgłosili problemy, których nie wykryły dotychczasowe testy. Poprawki trafiły do preview 0.495.
+            Gracze testujący wersję z 10 września zgłosili problemy, których nie wykryły dotychczasowe testy. Poprawki trafiły do preview 0.495.
           </p>
         </article>
 
@@ -450,7 +450,7 @@
           </header>
 
           <p>
-            Warstwa planowania pokazuje na powierzchni informacje przydatne podczas gry: zasięg Screen Generatorów, miejsce zajmowane przez budynki, przeszkody, priorytety zasilania oraz konkretny powód, dla którego wybranego obiektu nie da się teraz postawić.
+            Nakładka na powierzchni asteroidy pokazuje zasięg ekranu ochronnego, pola zajęte przez budynki i przeszkody oraz priorytety zasilania. Jeśli w wybranym miejscu nie da się nic zbudować, zobaczysz powód.
           </p>
           <p>
             Drugi zestaw nakładek pokazuje postęp budowy i kondycję budynków, a także stan statków bezpośrednio w inwentarzu. Każdą z tych informacji można włączać niezależnie, a ich wyłączenie nie wpływa na samą rozgrywkę ani zapis gry.
@@ -458,8 +458,8 @@
 
           <div class="entry-gallery">
             <figure class="framed-media">
-              <a href="../../assets/images/devlog-screen-coverage.png" aria-label="Otwórz warstwę ochrony Screen Generatora w pełnej rozdzielczości"><img src="../../assets/images/devlog-screen-coverage.png" alt="Powierzchnia asteroidy OpenFA z niebieską nakładką pokazującą zasięg ochrony Screen Generatora" width="640" height="480" loading="lazy" decoding="async"></a>
-              <figcaption><strong>Ochrona ekranu</strong> Chronione pola powierzchni są widoczne jako warstwa informacyjna.</figcaption>
+              <a href="../../assets/images/devlog-screen-coverage.png" aria-label="Otwórz podgląd zasięgu ekranu ochronnego w pełnej rozdzielczości"><img src="../../assets/images/devlog-screen-coverage.png" alt="Błękitna siatka na powierzchni asteroidy pokazuje zasięg ekranu ochronnego" width="640" height="480" loading="lazy" decoding="async"></a>
+              <figcaption><strong>Ekran ochronny</strong> Błękitna siatka pokazuje, które pola chroni generator osłony.</figcaption>
             </figure>
             <figure class="framed-media">
               <a href="../../assets/images/devlog-build-diagnostics.png" aria-label="Otwórz HUD diagnostyki budowy w pełnej rozdzielczości"><img src="../../assets/images/devlog-build-diagnostics.png" alt="Widok rozmieszczania budynku w OpenFA pokazujący dostępne i wymagane fundusze" width="646" height="509" loading="lazy" decoding="async"></a>
@@ -512,7 +512,7 @@
             Preview 0.370 jest jawnie publikowany jako niedokończony snapshot deweloperski. Na tym etapie można przejść mechaniki objęte tutorialami <em>Fragile Allegiance</em> 1&ndash;6, ale nadal należy oczekiwać niekompletnych systemów, regresji i różnic względem oryginału.
           </p>
           <p>
-            Preview wymaga lokalnie zainstalowanej legalnej kopii oryginalnej gry i korzysta z <code>First-Run.ps1</code> do wskazania jej zasobów. Repozytorium kodu źródłowego pozostaje na razie prywatne, a feedback i powtarzalne zgłoszenia błędów trafiają do publicznego projektu preview.
+            Preview wymaga lokalnie zainstalowanej legalnej kopii oryginalnej gry i korzysta z <code>First-Run.ps1</code> do wskazania jej zasobów. Kod źródłowy pozostaje na razie prywatny. Uwagi i zgłoszenia błędów można przesyłać w publicznym repozytorium preview. W zgłoszeniu warto opisać, jak odtworzyć błąd.
           </p>
 
           <p>0.370 rozpoczyna linię wydań preview: grywalne snapshoty testowe bez przedstawiania rekonstrukcji jako gotowego produktu.</p>
@@ -547,7 +547,7 @@
           </header>
 
           <p>
-            Lekcja obejmuje wymagane budynki, małe statki, punkty uzbrojenia, zlecenia, stan Stoczni i anulowanie budowy. Następnie przechodzi do orbitalnego Doku Kosmicznego i większych konstrukcji.
+            Samouczek pokazuje, co jest potrzebne do budowy małych statków, jak zamontować uzbrojenie i jak sprawdzić lub anulować zlecenie w stoczni. Większe jednostki powstają na orbicie w doku kosmicznym.
           </p>
           <p>
             Tutorial korzysta z tych samych ekranów i zasad co normalna rozgrywka. Nic nie jest tworzone „na skróty” tylko po to, żeby nagranie wyglądało poprawnie.
@@ -555,28 +555,28 @@
 
           <div class="entry-gallery">
             <figure class="framed-media">
-              <a href="../../assets/images/devlog-tutorial2-requirements.png" aria-label="Otwórz kadr wymagań Tutoriala 2 w pełnej rozdzielczości"><img src="../../assets/images/devlog-tutorial2-requirements.png" alt="Tutorial 2 OpenFA wyjaśniający budynki, rudę i fundusze wymagane do budowy statków" width="640" height="480" loading="lazy" decoding="async"></a>
-              <figcaption><strong>Wymagania</strong> Stocznia, Fabryka Broni, ruda i fundusz Pojazdów.</figcaption>
+              <a href="../../assets/images/devlog-tutorial2-requirements.png" aria-label="Otwórz zrzut z wymaganiami dotyczącymi budowy statków w pełnej rozdzielczości"><img src="../../assets/images/devlog-tutorial2-requirements.png" alt="Tutorial 2 OpenFA wyjaśniający budynki, rudę i fundusze wymagane do budowy statków" width="640" height="480" loading="lazy" decoding="async"></a>
+              <figcaption><strong>Wymagania</strong> Potrzebujesz stoczni, fabryki broni, odpowiednich rud i środków w budżecie pojazdów.</figcaption>
             </figure>
             <figure class="framed-media">
-              <a href="../../assets/images/devlog-tutorial2-ship-designer.png" aria-label="Otwórz projektant statków z Tutoriala 2 w pełnej rozdzielczości"><img src="../../assets/images/devlog-tutorial2-ship-designer.png" alt="Tutorial 2 OpenFA prezentujący statek zwiadowczy w projektancie" width="640" height="480" loading="lazy" decoding="async"></a>
-              <figcaption><strong>Małe statki</strong> Zwiadowcy, Combat Eagle i Assault Fighter.</figcaption>
+              <a href="../../assets/images/devlog-tutorial2-ship-designer.png" aria-label="Otwórz ekran projektowania statków z drugiego samouczka w pełnej rozdzielczości"><img src="../../assets/images/devlog-tutorial2-ship-designer.png" alt="Projekt statku zwiadowczego na ekranie budowy statków w drugim samouczku" width="640" height="480" loading="lazy" decoding="async"></a>
+              <figcaption><strong>Małe statki</strong> Zwiadowca, Orzeł bojowy i Myśliwiec szturmowy powstają w stoczni.</figcaption>
             </figure>
             <figure class="framed-media">
-              <a href="../../assets/images/devlog-tutorial2-hardpoints.png" aria-label="Otwórz lekcję o punktach uzbrojenia w pełnej rozdzielczości"><img src="../../assets/images/devlog-tutorial2-hardpoints.png" alt="Tutorial 2 OpenFA montujący osłonę w punkcie uzbrojenia statku zwiadowczego" width="640" height="480" loading="lazy" decoding="async"></a>
+              <a href="../../assets/images/devlog-tutorial2-hardpoints.png" aria-label="Otwórz lekcję o punktach uzbrojenia w pełnej rozdzielczości"><img src="../../assets/images/devlog-tutorial2-hardpoints.png" alt="Instrukcja montażu osłony w punkcie uzbrojenia zwiadowcy" width="640" height="480" loading="lazy" decoding="async"></a>
               <figcaption><strong>Punkty uzbrojenia</strong> Broń i osłony są montowane na wybranym statku.</figcaption>
             </figure>
             <figure class="framed-media">
-              <a href="../../assets/images/devlog-tutorial2-shipyards.png" aria-label="Otwórz kolejkę Stoczni z Tutoriala 2 w pełnej rozdzielczości"><img src="../../assets/images/devlog-tutorial2-shipyards.png" alt="Tutorial 2 OpenFA pokazujący zlecenia zwiadowcy i Combat Eagle w Stoczni" width="640" height="480" loading="lazy" decoding="async"></a>
+              <a href="../../assets/images/devlog-tutorial2-shipyards.png" aria-label="Otwórz kolejkę zleceń w stoczni z drugiego samouczka w pełnej rozdzielczości"><img src="../../assets/images/devlog-tutorial2-shipyards.png" alt="Brakuje funduszy i rud na budowę Zwiadowcy. W kolejce czeka Orzeł bojowy." width="640" height="480" loading="lazy" decoding="async"></a>
               <figcaption><strong>Stocznia</strong> Zlecenia, czas budowy i komunikaty o blokadach.</figcaption>
             </figure>
             <figure class="framed-media">
-              <a href="../../assets/images/devlog-tutorial2-space-dock.png" aria-label="Otwórz lekcję o Doku Kosmicznym w pełnej rozdzielczości"><img src="../../assets/images/devlog-tutorial2-space-dock.png" alt="Tutorial 2 OpenFA prezentujący budowę orbitalnego Doku Kosmicznego" width="640" height="480" loading="lazy" decoding="async"></a>
-              <figcaption><strong>Dok Kosmiczny</strong> Większe statki korzystają z osobnego obiektu orbitalnego.</figcaption>
+              <a href="../../assets/images/devlog-tutorial2-space-dock.png" aria-label="Otwórz lekcję o doku kosmicznym w pełnej rozdzielczości"><img src="../../assets/images/devlog-tutorial2-space-dock.png" alt="Projekt doku kosmicznego i wymagania dotyczące jego budowy" width="640" height="480" loading="lazy" decoding="async"></a>
+              <figcaption><strong>Dok kosmiczny</strong> Tutaj zbudujesz większe statki.</figcaption>
             </figure>
             <figure class="framed-media">
-              <a href="../../assets/images/devlog-tutorial2-orbital-construction.png" aria-label="Otwórz kadr budowy orbitalnej z Tutoriala 2 w pełnej rozdzielczości"><img src="../../assets/images/devlog-tutorial2-orbital-construction.png" alt="Tutorial 2 OpenFA prezentujący budowę Transportera w Doku Kosmicznym" width="640" height="480" loading="lazy" decoding="async"></a>
-              <figcaption><strong>Budowa orbitalna</strong> Transportery i Destruktory korzystają z odtworzonych planów.</figcaption>
+              <a href="../../assets/images/devlog-tutorial2-orbital-construction.png" aria-label="Otwórz kadr budowy orbitalnej z Tutoriala 2 w pełnej rozdzielczości"><img src="../../assets/images/devlog-tutorial2-orbital-construction.png" alt="Projekt Niszczyciela na ekranie budowy statków w doku kosmicznym" width="640" height="480" loading="lazy" decoding="async"></a>
+              <figcaption><strong>Budowa orbitalna</strong> TetraCorp dostarcza plany Transportowca i Niszczyciela.</figcaption>
             </figure>
           </div>
 
@@ -593,7 +593,7 @@
           </header>
 
           <p>
-            Końcowa część obejmuje precyzyjne ustawianie budynków, obszary ochrony i efektów, rozbiórkę oraz komunikat o braku środków.
+            Na koniec samouczek pokazuje, jak precyzyjnie ustawiać budynki w trybie taktycznym i jak je rozbierać. Zobaczymy też, co się stanie, gdy zabraknie pieniędzy na budowę.
           </p>
           <p>
             Zachowano oryginalne ruchy kursora, czasy, napisy i narrację. Wszystkie akcje wykonują te same mechaniki, których używa normalna rozgrywka.
@@ -602,7 +602,7 @@
           <div class="entry-gallery">
             <figure class="framed-media">
               <a href="../../assets/images/devlog-tutorial1-tactical-grid.png" aria-label="Otwórz siatkę taktyczną Tutoriala 1 w pełnej rozdzielczości"><img src="../../assets/images/devlog-tutorial1-tactical-grid.png" alt="Tutorial 1 OpenFA pokazujący ustawianie budynku na siatce taktycznej" width="640" height="480" loading="lazy" decoding="async"></a>
-              <figcaption><strong>Tryb taktyczny</strong> Położenie budynków i zasięgi efektów wynikają z aktualnego stanu kolonii.</figcaption>
+              <figcaption><strong>Tryb taktyczny</strong> Na siatce możesz sprawdzić zasięg ekranu ochronnego i obszar działania niektórych rakiet.</figcaption>
             </figure>
             <figure class="framed-media">
               <a href="../../assets/images/devlog-tutorial1-demolition-menu.png" aria-label="Otwórz menu rozbiórki z Tutoriala 1 w pełnej rozdzielczości"><img src="../../assets/images/devlog-tutorial1-demolition-menu.png" alt="Tutorial 1 OpenFA wybierający polecenie rozbiórki w menu budowy" width="640" height="480" loading="lazy" decoding="async"></a>
@@ -633,9 +633,9 @@
           </p>
 
           <div class="entry-gallery">
-            <figure class="framed-media"><a href="../../assets/images/devlog-tutorial1-construction-icon.png" aria-label="Otwórz kadr ikony budowy z Tutoriala 1 w pełnej rozdzielczości"><img src="../../assets/images/devlog-tutorial1-construction-icon.png" alt="Tutorial 1 OpenFA wskazujący ikonę menu budowy" width="640" height="480" loading="lazy" decoding="async"></a><figcaption><strong>Budowa</strong> Lekcja wchodzi przez produkcyjny interfejs.</figcaption></figure>
-            <figure class="framed-media"><a href="../../assets/images/devlog-tutorial1-construction-menu.png" aria-label="Otwórz katalog budowy z Tutoriala 1 w pełnej rozdzielczości"><img src="../../assets/images/devlog-tutorial1-construction-menu.png" alt="Tutorial 1 OpenFA pokazujący stronę wsparcia personelu w menu budowy" width="640" height="480" loading="lazy" decoding="async"></a><figcaption><strong>Katalog</strong> Strony grupują odtworzone budynki kolonii.</figcaption></figure>
-            <figure class="framed-media"><a href="../../assets/images/devlog-tutorial1-building-selection.png" aria-label="Otwórz wybór budynku z Tutoriala 1 w pełnej rozdzielczości"><img src="../../assets/images/devlog-tutorial1-building-selection.png" alt="Tutorial 1 OpenFA wybierający Security Centre do budowy" width="640" height="480" loading="lazy" decoding="async"></a><figcaption><strong>Wybór</strong> Koszt, czas budowy i opis są takie same jak podczas normalnej gry.</figcaption></figure>
+            <figure class="framed-media"><a href="../../assets/images/devlog-tutorial1-construction-icon.png" aria-label="Otwórz kadr ikony budowy z Tutoriala 1 w pełnej rozdzielczości"><img src="../../assets/images/devlog-tutorial1-construction-icon.png" alt="Tutorial 1 OpenFA wskazujący ikonę menu budowy" width="640" height="480" loading="lazy" decoding="async"></a><figcaption><strong>Budowa</strong> Samouczek wskazuje ikonę, która otwiera menu budowy.</figcaption></figure>
+            <figure class="framed-media"><a href="../../assets/images/devlog-tutorial1-construction-menu.png" aria-label="Otwórz katalog budowy z Tutoriala 1 w pełnej rozdzielczości"><img src="../../assets/images/devlog-tutorial1-construction-menu.png" alt="Kwatery mieszkalne i inne budynki dla personelu w menu budowy" width="640" height="480" loading="lazy" decoding="async"></a><figcaption><strong>Katalog</strong> Na pierwszej stronie znajdziesz budynki dla personelu.</figcaption></figure>
+            <figure class="framed-media"><a href="../../assets/images/devlog-tutorial1-building-selection.png" aria-label="Otwórz wybór budynku z Tutoriala 1 w pełnej rozdzielczości"><img src="../../assets/images/devlog-tutorial1-building-selection.png" alt="Centrum ochrony wybrane w menu budowy" width="640" height="480" loading="lazy" decoding="async"></a><figcaption><strong>Wybór</strong> Koszt, czas budowy i opis są takie same jak podczas normalnej gry.</figcaption></figure>
             <figure class="framed-media"><a href="../../assets/images/devlog-tutorial1-building-placement.png" aria-label="Otwórz ustawianie budynku z Tutoriala 1 w pełnej rozdzielczości"><img src="../../assets/images/devlog-tutorial1-building-placement.png" alt="Tutorial 1 OpenFA ustawiający rusztowanie budynku obok Sky Hooka" width="640" height="480" loading="lazy" decoding="async"></a><figcaption><strong>Ustawianie</strong> Rusztowanie pokazuje postęp budowy na powierzchni.</figcaption></figure>
           </div>
 
@@ -650,7 +650,7 @@
           </header>
 
           <p>
-            Lekcja zaczyna się na mapie strategicznej, otwiera zaznaczoną asteroidę i objaśnia pięć funduszy. Budżet zmienia się odtworzonym przeciąganiem w lewo i w prawo.
+            Z mapy strategicznej przechodzimy do finansów wybranej kolonii. Samouczek pokazuje, jak rozdzielić pieniądze z konta głównego między cztery budżety.
           </p>
           <p>
             Ruch kursora, napisy i momenty odtwarzania narracji pochodzą bezpośrednio z danych tutoriala w oryginalnej grze.
@@ -658,9 +658,9 @@
 
           <div class="entry-gallery">
             <figure class="framed-media"><a href="../../assets/images/devlog-tutorial1-map.png" aria-label="Otwórz mapę strategiczną Tutoriala 1 w pełnej rozdzielczości"><img src="../../assets/images/devlog-tutorial1-map.png" alt="Tutorial 1 OpenFA rozpoczynający się na mapie strategicznej" width="640" height="480" loading="lazy" decoding="async"></a><figcaption><strong>Obszar gry</strong> Pierwsza akcja otwiera zaznaczoną asteroidę.</figcaption></figure>
-            <figure class="framed-media"><a href="../../assets/images/devlog-tutorial1-funds.png" aria-label="Otwórz ekran finansów z Tutoriala 1 w pełnej rozdzielczości"><img src="../../assets/images/devlog-tutorial1-funds.png" alt="Tutorial 1 OpenFA objaśniający główne konto Money" width="640" height="480" loading="lazy" decoding="async"></a><figcaption><strong>Money</strong> Przychody i zakupy korzystają z głównego konta.</figcaption></figure>
-            <figure class="framed-media"><a href="../../assets/images/devlog-tutorial1-budget-categories.png" aria-label="Otwórz kategorie budżetu z Tutoriala 1 w pełnej rozdzielczości"><img src="../../assets/images/devlog-tutorial1-budget-categories.png" alt="Tutorial 1 OpenFA objaśniający fundusze Construction, Vehicles, Missiles i Personnel" width="640" height="480" loading="lazy" decoding="async"></a><figcaption><strong>Pięć funduszy</strong> Construction, Vehicles, Missiles i Personnel mają osobne przydziały.</figcaption></figure>
-            <figure class="framed-media"><a href="../../assets/images/devlog-tutorial1-budget-transfer.png" aria-label="Otwórz transfer budżetu z Tutoriala 1 w pełnej rozdzielczości"><img src="../../assets/images/devlog-tutorial1-budget-transfer.png" alt="Tutorial 1 OpenFA pokazujący przeciąganie paska przydziału środków" width="640" height="480" loading="lazy" decoding="async"></a><figcaption><strong>Transfer</strong> Przeciąganie paska naprawdę przenosi środki między funduszami.</figcaption></figure>
+            <figure class="framed-media"><a href="../../assets/images/devlog-tutorial1-funds.png" aria-label="Otwórz ekran finansów z Tutoriala 1 w pełnej rozdzielczości"><img src="../../assets/images/devlog-tutorial1-funds.png" alt="Tutorial 1 OpenFA objaśniający główne konto Money" width="640" height="480" loading="lazy" decoding="async"></a><figcaption><strong>Konto główne</strong> Tu trafiają wpływy ze sprzedaży rud. Z tego konta płacisz też za zakupy.</figcaption></figure>
+            <figure class="framed-media"><a href="../../assets/images/devlog-tutorial1-budget-categories.png" aria-label="Otwórz kategorie budżetu z Tutoriala 1 w pełnej rozdzielczości"><img src="../../assets/images/devlog-tutorial1-budget-categories.png" alt="Tutorial 1 OpenFA objaśniający fundusze Construction, Vehicles, Missiles i Personnel" width="640" height="480" loading="lazy" decoding="async"></a><figcaption><strong>Cztery budżety</strong> Osobno przydzielasz środki na budowę, pojazdy, rakiety i personel.</figcaption></figure>
+            <figure class="framed-media"><a href="../../assets/images/devlog-tutorial1-budget-transfer.png" aria-label="Otwórz widok przenoszenia środków z pierwszego samouczka w pełnej rozdzielczości"><img src="../../assets/images/devlog-tutorial1-budget-transfer.png" alt="Tutorial 1 OpenFA pokazujący przeciąganie paska przydziału środków" width="640" height="480" loading="lazy" decoding="async"></a><figcaption><strong>Przelew</strong> Przeciągnij pasek, żeby zmienić kwotę w wybranym budżecie.</figcaption></figure>
           </div>
 
           <p>Nawigacja, opisy kont i sterowanie budżetem zachowują oryginalną sekwencję akcji.</p>

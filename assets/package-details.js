@@ -60,7 +60,7 @@ const packageDetails = new Map([
     image: 'store/covert.png',
     pl: {
       caption: 'Matt Shmaydinsky i jego siedem misji, w tym salwa rakietowa pod fałszywą flagą',
-      description: 'Matt Shmaydinsky może odpalić rakiety z cudzej kolonii. Ty wybierasz cel, a za atak odpowie frakcja, do której należą wyrzutnie. Pozostali agenci mogą przejąć transportowiec z rudą lub rakietami i dostarczyć go do wskazanej kolonii.'
+      description: 'Matt Shmaydinsky może odpalić rakiety z cudzej kolonii. Ty wybierasz cel, a atak zostanie przypisany frakcji, do której należą wyrzutnie. Pozostali agenci mogą przejąć transportowiec z rudą lub rakietami i dostarczyć go do wskazanej kolonii.'
     },
     en: {
       caption: 'Matt Shmaydinsky and his seven missions, including a false-flag missile salvo',
@@ -71,7 +71,7 @@ const packageDetails = new Map([
     image: 'store/shipyard.png',
     pl: {
       caption: 'Stocznia w Foundry buduje myśliwiec Assault Fighter i ma już zlecenie na następny',
-      description: 'Ustaw projekt w stoczni lub doku orbitalnym, a po ukończeniu statku rozpocznie się budowa kolejnego. W drugim polu możesz zmienić projekt serii albo ją zakończyć. Statek w pierwszym polu pozostanie w budowie.'
+      description: 'Zleć produkcję seryjną w stoczni lub doku orbitalnym. Gdy jeden statek będzie gotowy, rozpocznie się budowa kolejnego. W drugim polu możesz zmienić projekt serii albo ją zakończyć. Statek w pierwszym polu pozostanie w budowie.'
     },
     en: {
       caption: 'Foundry is building an Assault Fighter with a recurring order for the next one',
@@ -125,18 +125,18 @@ const packageDetails = new Map([
   ['openfa.smuggler', {
     image: 'store/smuggler.png',
     pl: {
-      caption: 'Z rabatem Liftera każdy z pięciu pojazdów Phantom kosztuje 32 000 zamiast 64 000 kredytów',
-      description: 'Lifter odwiedza kolonię jako handlarz. Z czasem możesz go zatrudnić jako zarządcę i kupować wybrane towary taniej. Włącz dodatek przed rozpoczęciem nowej kampanii jednoosobowej w Classic lub OpenFA3D.'
+      caption: 'Dzięki rabatowi Liftera każda z pięciu dawek wirusa Phantom kosztuje 32 000 zamiast 64 000 kredytów',
+      description: 'Lifter odwiedza kolonię jako handlarz. Z czasem możesz go zatrudnić jako nadzorcę kolonii i kupować wybrane towary taniej. Włącz dodatek przed rozpoczęciem nowej kampanii jednoosobowej w Classic lub OpenFA3D.'
     },
     en: {
-      caption: 'Lifter cuts the price of five Phantom APVs from 64,000 to 32,000 credits each',
+      caption: 'With Lifter’s discount, each of the five doses of Phantom (APV) costs 32,000 credits instead of 64,000',
       description: 'Lifter visits your colony as a trader. You can later hire him as a supervisor and get discounts on selected goods. Enable the package before starting a new single-player campaign in Classic or OpenFA3D.'
     }
   }],
   ['openfa.openfa3d', {
     image: 'store/openfa3d.png',
     pl: {
-      caption: 'Kolonia Foundry w OpenFA3D. Pośrodku widać dwa panele solarne, a po prawej kopułę CPU.',
+      caption: 'Kolonia Foundry w OpenFA3D. Pośrodku widać dwa panele słoneczne, a po prawej kopułę CPU.',
       description: 'Obróć kamerę nad kolonią i przybliż zabudowania, żeby obejrzeć je z różnych stron. OpenFA3D działa bez plików graficznych z Fragile Allegiance. Na komputerze pakiet jest już częścią gry. W menu „Różne” ustaw „Grafika” na OpenFA3D i uruchom grę ponownie.'
     },
     en: {
@@ -180,8 +180,8 @@ const packageDetails = new Map([
   ['openfa.surface-planning-overlays', {
     image: 'store/coverage.png',
     pl: {
-      caption: 'Niebieska siatka wyznacza pola chronione przez generator osłon',
-      description: 'Sprawdź, które pola chroni generator osłon i gdzie zmieści się kolejny budynek. Przy wyborze miejsca zobaczysz, co blokuje budowę, na przykład brak środków lub wymaganej technologii.'
+      caption: 'Błękitna siatka pokazuje zasięg ekranu ochronnego',
+      description: 'Sprawdź, które pola są w zasięgu generatora osłony i gdzie zmieści się kolejny budynek. Przy wyborze miejsca zobaczysz, co blokuje budowę, na przykład brak środków lub wymaganej technologii.'
     },
     en: {
       caption: 'The blue grid marks the tiles protected by the Screen Generator',
